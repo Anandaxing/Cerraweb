@@ -1,0 +1,10 @@
+{
+  "name": "Cerraweb Extension",
+  "description": "Lorem ipsum",
+  "version": "0.0.1",
+  "manifest_version": 3,
+  "action": {
+    "default_pop": "popup.html",
+    "default_icon": "/assets/cerraweb-icon.svg"
+  }
+}

@@ -1,0 +1,72 @@
+:root {
+  --primary-light: #F0F4F8;
+  --card-light: #FFFFFF;
+  --primary-button-light: #0957D0;
+  --secondary-button-light: #C2E7FE;
+  --blank-icon-light: #DCDCDC;
+  --button-text-light: #004A76;
+  --primary-text-light: #333333;
+  --secondary-text-light: #888888;
+  --hover-btn-light: #E2E6EA;
+
+  --rounded-xl: 64px;
+  --body-h: 896px;
+  --body-w: 640px;
+  --text-xl: 64px;
+  --primary-font: 16px;
+  --secondary-font: 12px;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  background: transparent;
+}
+
+body {
+  background: var(--primary-light);
+  height: var(--body-h);
+  width: var(--body-w);
+  overflow: hidden;
+  padding: 32px;
+  gap: 32px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+.theme-button {
+  width: 48px;
+  height: auto;
+  padding: 8px;
+  outline: none;
+  border: none;
+  border-radius: 128px;
+  background: transparent;
+}
+
+.theme-button:hover {
+  background-color: var(--hover-btn-light);
+  cursor: pointer;
+}
+
+.icon-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-container > img {
+  width: 48px;
+  height: auto;
+}
+
+.icon-container > h1 {
+  font-size: 32px;
+}

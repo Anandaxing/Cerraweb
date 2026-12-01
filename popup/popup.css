@@ -10,7 +10,6 @@
   --hover-btn-light: #E2E6EA;
 
   --rounded-xl: 64px;
-  --body-h: 896px;
   --body-w: 640px;
   --text-xl: 64px;
   --primary-font: 16px;
@@ -22,25 +21,25 @@
   margin: 0;
 }
 
-html {
-  background: transparent;
-}
-
 body {
   background: var(--primary-light);
-  height: var(--body-h);
   width: var(--body-w);
+  height: auto;
   overflow: hidden;
   padding: 32px;
+  display: flex;
+  flex-direction: column;
   gap: 32px;
 }
+
+/* Navbar styles */
 
 nav {
   display: flex;
   justify-content: space-between;
 }
 
-.theme-button {
+nav .theme-button {
   width: 48px;
   height: auto;
   padding: 8px;
@@ -50,34 +49,86 @@ nav {
   background: transparent;
 }
 
-.theme-button:hover {
+nav .theme-button:hover {
   background-color: var(--hover-btn-light);
   cursor: pointer;
 }
 
-.icon-container {
+nav .icon-container {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 16px;
 }
 
-.icon-container > img {
+nav .icon-container > img {
   width: 48px;
   height: auto;
 }
 
-.icon-container > h1 {
+nav .icon-container > h1 {
   font-size: 32px;
   font-weight: bold;
   color: var(--primary-text-light);
 }
 
+/* Dashboard styles */
+
+.dashboard {
+  height: 210px;
+  width: 256px;
+}
+
+.dashboard .metrics-container {
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--card-light);
+}
+
+.dashboard .metrics-container h1 {
+  font-size: 64px;
+  font-weight: bold;
+}
+
+.dashboard .metrics-container > p {
+  font-size: 16px;
+  color: var(--secondary-text-light);
+  width: 90%;
+  margin: 0 0 12px 0;
+}
+
+.dashboard .metrics-container button.block-button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  border: none;
+  border-radius: 128px;
+  height: 32px;
+  width: 140px;
+  background: var(--secondary-button-light);
+  color: var(--button-text-light);
+  cursor: pointer;
+}
+
+.dashboard .metrics-container button.block-button img {
+  width: 24px;
+  height: auto;
+}
+
+
 /* Font styles */
 
-.inter-400 {
+.inter-regular {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
   font-weight: 400;
   font-style: normal;
 }

@@ -3,12 +3,14 @@
   --card-light: #FFFFFF;
   --primary-button-light: #0957D0;
   --secondary-button-light: #C2E7FE;
+  --secondary-button-active: #b2d5ea;
   --blank-icon-light: #DCDCDC;
   --button-text-light: #004A76;
   --primary-text-light: #333333;
   --secondary-text-light: #888888;
   --hover-btn-light: #E2E6EA;
 
+  
   --rounded-xl: 64px;
   --body-w: 640px;
   --text-xl: 64px;
@@ -83,18 +85,20 @@ nav .icon-container > h1 {
   padding: 32px;
   border-radius: 32px;
   background: var(--card-light);
+  color: var(--primary-text-light);
 }
 
 .dashboard .metrics-container h1 {
   font-size: 64px;
   font-weight: bold;
+  line-height: 52px;
 }
 
 .dashboard .metrics-container > p {
   font-size: 16px;
   color: var(--secondary-text-light);
   width: 90%;
-  margin: 0 0 12px 0;
+  margin: 12px 0;
 }
 
 .dashboard .metrics-container button.block-button {
@@ -112,9 +116,17 @@ nav .icon-container > h1 {
   cursor: pointer;
 }
 
+.dashboard .metrics-container button.block-button:active {
+  background: var(--secondary-button-active);
+}
+
 .dashboard .metrics-container button.block-button img {
   width: 24px;
   height: auto;
+}
+
+.dashboard .metrics-container button.block-button p {
+  font-size: 12px;
 }
 
 

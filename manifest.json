@@ -3,6 +3,10 @@
   "description": "Lorem ipsum",
   "version": "0.0.1",
   "manifest_version": 3,
+  "background": {
+    "service_worker": "scripts/service-worker.js",
+    "type": "module"
+  },
   "action": {
     "default_popup": "/popup/popup.html",
     "default_icon": "/assets/cerraweb-icon.png"

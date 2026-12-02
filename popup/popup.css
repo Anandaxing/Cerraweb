@@ -209,6 +209,36 @@ nav .icon-container > h1 {
   color: var(--secondary-text-light);
 }
 
+.blocked-list {
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.blocked-list > ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.blocked-list > ul > li > div {
+  background: var(--card-light);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 16px;
+}
+
+.blocked-list > ul > li > div > .left-part {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.blocked-list > ul > li > div > .left-part > img {
+  width: 42px;
+  height: auto;
+  border-radius: 16px;
+  background: var(--blank-icon-light);
+}
+
 /* Font styles */
 
 .inter-regular {

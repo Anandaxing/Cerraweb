@@ -31,7 +31,7 @@ body {
   padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 16px;
 }
 
 /* Navbar styles */
@@ -77,7 +77,7 @@ nav .icon-container > h1 {
 /* Dashboard styles */
 
 .dashboard {
-  height: 210px;
+  height: auto;
   width: auto;
   display: flex;
   flex-direction: row;
@@ -141,6 +141,8 @@ nav .icon-container > h1 {
   width: 100%;
   display: flex;
   flex-direction: column;
+  border-radius: 32px; 
+  overflow: hidden
 }
 
 /* The button */
@@ -152,7 +154,6 @@ nav .icon-container > h1 {
   font-size: 12px;
   border: none;
   outline: none;
-  border-radius: 0 0 32px 32px;
   cursor: pointer;
 }
 
@@ -163,8 +164,7 @@ nav .icon-container > h1 {
 /* Recommendation list container */
 .dashboard .recommendation-list {
   background: var(--card-light);
-  border-radius: 32px 32px 0 0;
-  padding: 16px 16px 8px 16px;
+  padding: 16px 16px 10px 16px;
 }
 
 .dashboard .recommendation-list > ul {
@@ -212,11 +212,20 @@ nav .icon-container > h1 {
 .blocked-list {
   overflow: hidden;
   border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .blocked-list > ul {
   list-style-type: none;
   padding: 0;
+}
+
+.blocked-list > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .blocked-list > ul > li > div {
@@ -237,6 +246,22 @@ nav .icon-container > h1 {
   height: auto;
   border-radius: 16px;
   background: var(--blank-icon-light);
+}
+
+.blocked-list > button {
+  font-size: 16px;
+  padding: 16px 0;
+  border: none;
+  outline: none;
+  color: var(--primary-button-light);
+  background: var(--card-light);
+  text-align: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.blocked-list > button:hover {
+  background: var(--hover-btn-gray-light);
 }
 
 /* Font styles */

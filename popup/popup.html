@@ -32,33 +32,22 @@
       <div class="recommendation-container">
         <div class="recommendation-list">
           <ul>
-            <li>
-              <div>
-                <div>
-                  <img src="" alt="">
-                  <h2 class="poppins-semibold">Youtube.com</h2>
-                </div>
-                <p>12 hours</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <div>
-                  <img src="" alt="">
-                  <h2 class="poppins-semibold">Youtube.com</h2>
-                </div>
-                <p>12 hours</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <div>
-                  <img src="" alt="">
-                  <h2 class="poppins-semibold">Youtube.com</h2>
-                </div>
-                <p>12 hours</p>
-              </div>
-            </li>
+            <recommendation-card>
+              <span slot="web-icon">
+                <img src="../assets/cerraweb-icon.png" alt="icon">
+              </span>
+              <span slot="web-domain">Google.com</span>
+              <span slot="duration">16 hours</span>
+            </recommendation-card>
+            <recommendation-card>
+              <span slot="web-domain">Youtube.com</span>
+              <span slot="duration">12 hours</span>
+            </recommendation-card>
+            <recommendation-card>
+              <span slot="web-icon"></span>
+              <span slot="web-domain">Facebook.com</span>
+              <span slot="duration">10 hours</span>
+            </recommendation-card>
           </ul>
         </div>
         <button class="poppins-regular">
@@ -68,85 +57,51 @@
     </div>
     <div class="blocked-list poppins-regular">
       <ul>
-        <li>
-          <div>
-            <div class="left-part">
-              <img src="" alt="">
-              <div>
-                <h2 class="poppins-semibold">Youtube.com</h2>
-                <p>*://youtube.com/*</p>
-              </div>
-            </div>
-            <div class="right-part">
-              <h2 class="poppins-semibold">Redirect to</h2>
-              <p>https://github.com/username</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="left-part">
-              <img src="" alt="">
-              <div>
-                <h2 class="poppins-semibold">Youtube.com</h2>
-                <p>*://youtube.com/*</p>
-              </div>
-            </div>
-            <div class="right-part">
-              <h2 class="poppins-semibold">Redirect to</h2>
-              <p>https://github.com/username</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="left-part">
-              <img src="" alt="">
-              <div>
-                <h2 class="poppins-semibold">Youtube.com</h2>
-                <p>*://youtube.com/*</p>
-              </div>
-            </div>
-            <div class="right-part">
-              <h2 class="poppins-semibold">Redirect to</h2>
-              <p>https://github.com/username</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="left-part">
-              <img src="" alt="">
-              <div>
-                <h2 class="poppins-semibold">Youtube.com</h2>
-                <p>*://youtube.com/*</p>
-              </div>
-            </div>
-            <div class="right-part">
-              <h2 class="poppins-semibold">Redirect to</h2>
-              <p>https://github.com/username</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="left-part">
-              <img src="" alt="">
-              <div>
-                <h2 class="poppins-semibold">Youtube.com</h2>
-                <p>*://youtube.com/*</p>
-              </div>
-            </div>
-            <div class="right-part">
-              <h2 class="poppins-semibold">Redirect to</h2>
-              <p>https://github.com/username</p>
-            </div>
-          </div>
-        </li>
+        <blocked-card>
+          <span slot="web-icon">
+            <img src="../assets/cerraweb-icon.png" alt="web-icon">
+          </span>
+          <span slot="web-domain">Youtube.com</span>
+          <span slot="domain-ranges">*://youtube.com/*</span>
+          <span slot="redirect-url">https://github.com/Anandaxing</span>
+        </blocked-card>
+        <blocked-card>
+          <span slot="web-icon">
+            <img src="../assets/cerraweb-icon.png" alt="web-icon">
+          </span>
+          <span slot="web-domain">Youtube.com</span>
+          <span slot="domain-ranges">*://youtube.com/*</span>
+          <span slot="redirect-url">https://github.com/Anandaxing</span>
+        </blocked-card>
+        <blocked-card>
+          <span slot="web-icon">
+            <img src="../assets/cerraweb-icon.png" alt="web-icon">
+          </span>
+          <span slot="web-domain">Youtube.com</span>
+          <span slot="domain-ranges">*://youtube.com/*</span>
+          <span slot="redirect-url">https://github.com/Anandaxing</span>
+        </blocked-card>
+        <blocked-card>
+          <span slot="web-icon">
+            <img src="../assets/cerraweb-icon.png" alt="web-icon">
+          </span>
+          <span slot="web-domain">Youtube.com</span>
+          <span slot="domain-ranges">*://youtube.com/*</span>
+          <span slot="redirect-url">https://github.com/Anandaxing</span>
+        </blocked-card>
+        <blocked-card>
+          <span slot="web-icon">
+            <img src="../assets/cerraweb-icon.png" alt="web-icon">
+          </span>
+          <span slot="web-domain">Youtube.com</span>
+          <span slot="domain-ranges">*://youtube.com/*</span>
+          <span slot="redirect-url">https://github.com/Anandaxing</span>
+        </blocked-card>
       </ul>
-      <button>
+      <button class="poppins-regular">
         View more
       </button>
     </div>
   </body>
+  <script src="popup.js" type="module"></script>
 </html>

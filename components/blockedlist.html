@@ -1,0 +1,65 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  :host {
+    display: block;
+    width: 100%;
+  }
+
+  li > div {
+    background: var(--card-light);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+    cursor: pointer;
+  }
+
+  li > div:hover {
+    background: var(--hover-btn-gray-light);
+  }
+  
+  li > div > .left-part {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+  }
+
+  li > div > .left-part > div {
+    height: min-content;
+  }
+  
+  li > div > .left-part img, ::slotted(img) {
+    width: 42px;
+    height: auto;
+    border-radius: 16px;
+    background: var(--blank-icon-light);
+  }
+
+  li > div p {
+    color: var(--secondary-text-light);
+  }
+  
+</style>
+<li>
+  <div>   
+    <div class="left-part">
+      <slot name="web-icon">
+        <img src="../assets/img-placeholder.svg" alt="empty-icon">
+      </slot>
+      <div>
+        <h2 class="poppins-semibold">
+          <slot name="web-domain">N/A</slot>
+        </h2>
+        <p><slot name="domain-ranges">N/A</slot></p>
+      </div>
+    </div>
+    <div class="right-part">
+      <h2 class="poppins-semibold">Redirect to</h2>
+      <p><slot name="redirect-url">N/A</slot></p>
+    </div>
+  </div>
+</li>

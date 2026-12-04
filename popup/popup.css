@@ -212,6 +212,24 @@ nav .icon-container > h1 {
   background: var(--hover-btn-gray-light);
 }
 
+/* Footer */
+footer {
+  margin: 8px 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: var(--secondary-text-light);
+}
+
+footer a {
+  color: var(--secondary-font)
+}
+
+footer div {
+  display: flex;
+  gap: 16px;
+}
+
 /* Font styles */
 
 .inter-regular {

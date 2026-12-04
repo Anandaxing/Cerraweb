@@ -1,6 +1,11 @@
 const recommendationList = await fetch("/components/recommendation.html");
+const blockedList = await fetch("/components/blockedlist.html");
 const recommendationListHTML = await recommendationList.text();
+const blockedListHTML = await blockedList.text();
+
 const recommendationListTemplate = document.createElement("template");
+const blockedListTemplate = document.createElement("template");
+blockedListTemplate.innerHTML = blockedListHTML;
 recommendationListTemplate.innerHTML = recommendationListHTML;
 
 class RecommendationCard extends HTMLElement {
@@ -12,4 +17,14 @@ class RecommendationCard extends HTMLElement {
   }
 }
 
+class BlockedCard extends HTMLElement {
+  constructor() {
+    super();
+    const shadow = this.attachShadow({ mode: "open" });
+    const template = blockedListTemplate;
+    shadow.appendChild(template.content.cloneNode(true));
+  }
+}
+
 customElements.define("recommendation-card", RecommendationCard);
+customElements.define("blocked-card", BlockedCard);

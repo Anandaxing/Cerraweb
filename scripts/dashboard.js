@@ -31,7 +31,7 @@ async function saveURL(blockedURL, redirectURL = "", id = null) {
   }
 
   await chrome.declarativeNetRequest.updateDynamicRules({
-    removeRulesIds: id ? [id] : [],
+    removeRuleIds: id ? [id] : [],
     addRules: [
       {
         id: ruleId,
@@ -50,7 +50,7 @@ async function saveURL(blockedURL, redirectURL = "", id = null) {
 
 async function removeURL(id) {
   await chrome.declarativeNetRequest.updateDynamicRules({
-    removeRulesIds: [id]
+    removeRuleIds: [id]
   });
 }
 

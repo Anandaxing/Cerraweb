@@ -28,3 +28,8 @@ class BlockedCard extends HTMLElement {
 
 customElements.define("recommendation-card", RecommendationCard);
 customElements.define("blocked-card", BlockedCard);
+
+const viewMoreBtn = document.getElementById("view-more-btn");
+viewMoreBtn.addEventListener('click', function () {
+  window.location.href = '../pages/dashboard.html';
+});

@@ -1,0 +1,25 @@
+
+#main-list-container {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  padding: 0;
+}
+
+#main-list-container > li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+#main-list-container > li > div {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+#main-list-container > li > div > div {
+  display: flex;
+  flex-direction: column;
+}

@@ -13,16 +13,16 @@ async function loadURL() {
     listHTML.innerHTML = `
         <div>
           <div>
-            <label for="">Blocked *</label>
-            <input type="text" value="${rule.condition.regexFilter
+            <label for="input-url-${rule.id}">Blocked *</label>
+            <input id="input-url-${rule.id}" type="text" value="${rule.condition.regexFilter
               .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
               .replace(/\(\[\/\?#\]\|\$\)$/, "")
               .replace("\\", "")
             }" />
           </div>
           <div>
-            <label for="">Redirect</label>
-            <input type="text" value="${rule.action.redirect.url}" />
+            <label for="redirect-url-${rule.id}">Redirect</label>
+            <input id="redirect-url-${rule.id}" type="text" value="${rule.action.redirect.url}" />
           </div>
         </div>
         <div>

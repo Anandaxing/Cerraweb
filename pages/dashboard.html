@@ -21,11 +21,24 @@
       <!-- Top Header -->
       <header class="topbar">
         <div class="brand">
-          <img src="/assets/cerraweb-icon.png" alt="Cerraweb Logo" class="brand-logo" />
+          <img
+            src="/assets/cerraweb-icon.png"
+            alt="Cerraweb Logo"
+            class="brand-logo"
+          />
           <h1>Cerraweb</h1>
         </div>
         <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle theme">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2"></path>
             <path d="M12 20v2"></path>
@@ -66,8 +79,22 @@
             <div class="activity-row">
               <div class="activity-site">
                 <div class="site-icon placeholder-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#888"
+                    stroke-width="2"
+                  >
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="2"
+                      ry="2"
+                    ></rect>
                     <circle cx="8.5" cy="8.5" r="1.5"></circle>
                     <polyline points="21 15 16 10 5 21"></polyline>
                   </svg>
@@ -80,8 +107,22 @@
             <div class="activity-row">
               <div class="activity-site">
                 <div class="site-icon placeholder-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#888"
+                    stroke-width="2"
+                  >
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="2"
+                      ry="2"
+                    ></rect>
                     <circle cx="8.5" cy="8.5" r="1.5"></circle>
                     <polyline points="21 15 16 10 5 21"></polyline>
                   </svg>
@@ -103,7 +144,67 @@
         <ul id="main-list-container"></ul>
       </section>
     </div>
-
-    <script type="module" src="../scripts/dashboard.js"></script>
   </body>
+  <!-- Add Site Modal -->
+  <div
+    id="blockModal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="card modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Block Website</h2>
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="icon-btn"
+          aria-label="Close modal"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-form">
+        <div class="field-group">
+          <label for="modalBlockedUrl">Blocked URL *</label>
+          <input
+            id="modalBlockedUrl"
+            type="text"
+            placeholder="e.g. youtube.com"
+            maxlength="255"
+          />
+        </div>
+      
+        <div class="field-group">
+          <label for="modalRedirectUrl">Redirect (optional)</label>
+          <input
+            id="modalRedirectUrl"
+            type="text"
+            placeholder="https://example.com"
+            maxlength="255"
+          />
+        </div>
+      
+        <button type="button" id="modalSubmitBtn" class="pill-btn modal-submit-btn">
+          Block website
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../scripts/dashboard.js"></script>
 </html>

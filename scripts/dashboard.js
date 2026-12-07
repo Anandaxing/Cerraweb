@@ -3,6 +3,11 @@ const blockListContainer = document.getElementsByClassName("block-list")[0];
 const deleteBtn = blockListContainer.querySelectorAll(".delete-btn");
 const saveBtn = blockListContainer.querySelectorAll(".save-btn");
 const mainListContainer = document.getElementById("main-list-container");
+const blockModal = document.getElementById("blockModal");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const modalSubmitBtn = document.getElementById("modalSubmitBtn");
+const modalBlockedUrl = document.getElementById("modalBlockedUrl");
+const modalRedirectUrl = document.getElementById("modalRedirectUrl");
 
 async function loadURL() {
   const rules = await chrome.declarativeNetRequest.getDynamicRules();
@@ -117,6 +122,67 @@ document.body.addEventListener('click', async function (e) {
     console.error("Error: error occured at deleting the URL");
     return;
   }
+});
+
+// Model Operations
+
+function openModal() {
+  blockModal.classList.remove("hidden");
+  modalBlockedUrl.focus();
+}
+
+function closeModal() {
+  blockModal.classList.add("hidden");
+  modalBlockedUrl.value = "";
+  modalRedirectUrl.value = "";
+  modalBlockedUrl.style.borderColor = "";
+}
+
+async function handleBlockSubmit() {
+  const blocked = modalBlockedUrl.value.trim();
+  const redirect = modalRedirectUrl.value.trim();
+
+  // Mandatory field check
+  if (!blocked) {
+    modalBlockedUrl.style.borderColor = "#b91c1c";
+    modalBlockedUrl.focus();
+    return;
+  }
+
+  if (blocked.length > 255 || redirect.length > 255) {
+    console.error("Error: URL is too long");
+    return;
+  }
+
+  const newRuleId = await saveURL(blocked, redirect);
+  if (newRuleId) {
+    await loadURL();
+    closeModal();
+  } else {
+    console.error("Error: could not save URL");
+  }
+}
+
+addSiteBtn.addEventListener("click", openModal);
+closeModalBtn.addEventListener("click", closeModal);
+modalSubmitBtn.addEventListener("click", handleBlockSubmit);
+
+// Reset red border once the user starts typing
+modalBlockedUrl.addEventListener("input", () => {
+  modalBlockedUrl.style.borderColor = "";
+});
+
+// Close when clicking the blurred backdrop
+blockModal.addEventListener("click", (e) => {
+  if (e.target === blockModal) closeModal();
+});
+
+// Close on Escape, submit on Enter inside the modal
+document.addEventListener("keydown", (e) => {
+  if (blockModal.classList.contains("hidden")) return;
+
+  if (e.key === "Escape") closeModal();
+  if (e.key === "Enter") handleBlockSubmit();
 });
 
 loadURL();

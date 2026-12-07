@@ -286,6 +286,7 @@ h1, h2, h3, .site-name, .stat-number {
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+  box-sizing: border-box;
 }
 
 .field-group input:focus {
@@ -325,4 +326,56 @@ h1, h2, h3, .site-name, .stat-number {
 .save-btn:hover,
 .delete-btn:hover {
   filter: brightness(0.95);
+}
+
+/* Modal Overlay & Background Blur */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  background: var(--bg-card);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-submit-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 13px 22px;
+  margin-top: 4px;
 }

@@ -6,8 +6,7 @@
   --bg-btn-hover: #abd9ff;
   --bg-input: #f6f9fc;
   --border-input: #dce4ee;
-  --text-primary: #1f2328;
-  --text-heading: #333333;
+  --text-primary: #333;
   --text-muted: #7a7a7a;
   --text-link: #0056d2;
   --text-btn: #0b4a8b;
@@ -65,14 +64,14 @@ h1, h2, h3, .site-name, .stat-number {
 .brand h1 {
   font-size: 36px;
   font-weight: 700;
-  color: var(--text-heading);
+  color: var(--text-primary);
   letter-spacing: -0.02em;
 }
 
 .icon-btn {
   background: transparent;
   border: none;
-  color: var(--text-heading);
+  color: var(--text-primary);
   cursor: pointer;
   padding: 8px;
   border-radius: 50%;
@@ -80,6 +79,11 @@ h1, h2, h3, .site-name, .stat-number {
   align-items: center;
   justify-content: center;
   transition: background 0.15s ease;
+}
+
+.icon-btn img {
+  width: 32px;
+  height: 32px;
 }
 
 .icon-btn:hover {
@@ -113,7 +117,7 @@ h1, h2, h3, .site-name, .stat-number {
   font-size: 72px;
   font-weight: 700;
   line-height: 1;
-  color: var(--text-heading);
+  color: var(--text-primary);
   letter-spacing: -0.03em;
   margin-bottom: 12px;
 }
@@ -272,7 +276,7 @@ h1, h2, h3, .site-name, .stat-number {
   font-family: "Poppins", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-heading);
+  color: var(--text-primary);
 }
 
 .field-group input {
@@ -364,7 +368,7 @@ h1, h2, h3, .site-name, .stat-number {
 .modal-header h2 {
   font-size: 22px;
   font-weight: 700;
-  color: var(--text-heading);
+  color: var(--text-primary);
 }
 
 .modal-form {

@@ -27,7 +27,7 @@ async function loadURL() {
           </div>
           <div>
             <label for="redirect-url-${rule.id}">Redirect</label>
-            <input id="redirect-url-${rule.id}" type="text" value="${rule.action.redirect.url}" />
+            <input id="redirect-url-${rule.id}" type="text" value="${rule.action?.redirect?.url}" />
           </div>
         </div>
         <div>

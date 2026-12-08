@@ -3,6 +3,8 @@
   --bg-card: #ffffff;
   --bg-footer: #efefef;
   --bg-btn: #c2e5ff;
+  --bg-btn-blue: #2750d1;
+  --bg-btn-blue-hover: #2565d4;
   --bg-btn-hover: #abd9ff;
   --bg-input: #f6f9fc;
   --border-input: #dce4ee;
@@ -14,6 +16,7 @@
   --danger-text: #b91c1c;
   --divider: #eef2f6;
   --radius-card: 28px;
+  --btn-blue-text: #fff;
 }
 
 * {
@@ -128,19 +131,19 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--bg-btn);
-  color: var(--text-btn);
+  background-color: var(--bg-btn-blue);
+  color: var(--btn-blue-text);
   border: none;
   border-radius: 999px;
-  padding: 12px 22px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 16px 22px;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .pill-btn:hover {
-  background-color: var(--bg-btn-hover);
+  background-color: var(--bg-btn-blue-hover);
 }
 
 .plus-icon {
@@ -208,9 +211,9 @@ body {
   border: none;
   background-color: var(--bg-card);
   color: var(--text-link);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  padding: 16px;
+  height: 100%;
   text-align: center;
   cursor: pointer;
   transition: background-color 0.15s ease;

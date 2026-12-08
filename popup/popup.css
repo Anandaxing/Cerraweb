@@ -40,6 +40,7 @@ body {
 nav {
   display: flex;
   justify-content: space-between;
+  padding: 4px 4px 8px;
 }
 
 nav .theme-button {
@@ -88,7 +89,7 @@ nav .icon-container > h1 {
 /* Metrics container */
 
 .dashboard .metrics-container {
-  padding: 32px;
+  padding: 36px 32px;
   border-radius: 32px;
   background: var(--card-light);
   color: var(--primary-text-light);
@@ -97,14 +98,13 @@ nav .icon-container > h1 {
 .dashboard .metrics-container h1 {
   font-size: 64px;
   font-weight: bold;
-  line-height: 52px;
 }
 
 .dashboard .metrics-container > p {
   font-size: 16px;
   color: var(--secondary-text-light);
   width: 150px;
-  margin: 12px 0;
+  margin: 12px 0 24px;
 }
 
 .dashboard .metrics-container button.block-button {
@@ -143,16 +143,18 @@ nav .icon-container > h1 {
   display: flex;
   flex-direction: column;
   border-radius: 32px; 
-  overflow: hidden
+  overflow: hidden;
+  gap: 2px;
 }
 
 /* The button */
 .dashboard .recommendation-container button {
-  margin: 2px 0 0 0;
+  margin: 0;
+  padding: 16px 0;
   height: 100%;
   background: var(--card-light);
   color: var(--primary-button-light);
-  font-size: 12px;
+  font-size: 14px;
   border: none;
   outline: none;
   cursor: pointer;
@@ -214,7 +216,8 @@ nav .icon-container > h1 {
 
 /* Footer */
 footer {
-  margin: 8px 0 0 0;
+  margin: 0;
+  padding: 0 4px;
   display: flex;
   justify-content: space-between;
   font-size: 16px;

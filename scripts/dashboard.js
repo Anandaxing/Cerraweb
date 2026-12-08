@@ -16,21 +16,21 @@ async function loadURL() {
     listHTML.setAttribute("data-key", rule.id);
     listHTML.classList.add("list-tag");
     listHTML.innerHTML = `
-        <div>
-          <div>
-            <label for="input-url-${rule.id}">Blocked *</label>
-            <input id="input-url-${rule.id}" type="text" value="${rule.condition.regexFilter
+        <div class="rule-fields">
+          <div class="rule-field">
+            <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
               .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
               .replace(/\(\[\/\?#\]\|\$\)$/, "")
               .replace("\\", "")
             }" />
+            <label for="input-url-${rule.id}">Blocked *</label>
           </div>
-          <div>
+          <div class="rule-field">
+            <input id="redirect-url-${rule.id}" type="text" placeholder=" " value="${rule.action?.redirect?.url ?? ""}" />
             <label for="redirect-url-${rule.id}">Redirect</label>
-            <input id="redirect-url-${rule.id}" type="text" value="${rule.action?.redirect?.url}" />
           </div>
         </div>
-        <div>
+        <div class="rule-actions">
           <button class="delete-btn">Delete</button>
           <button class="save-btn">Save</button>
         </div>
@@ -107,7 +107,7 @@ document.body.addEventListener('click', async function (e) {
       return;
     }
     
-    const result = await saveURL(mainURL.value, redirectURL.value, parentId);
+    const result = await saveURL(mainURL.value, redirectTo.value, parentId);
     
     if (result) return;
     console.error("Error: error occured at saving URL");

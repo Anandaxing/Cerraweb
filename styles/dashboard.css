@@ -242,6 +242,7 @@ body {
   gap: 20px;
   padding: 20px 28px;
   border-bottom: 1px solid var(--divider);
+  background: var(--bg-card);
 }
 
 .list-tag:last-child {
@@ -250,17 +251,59 @@ body {
 
 .rule-fields {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
   flex: 1;
   min-width: 0;
 }
 
-.inputs-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+/* Floating-label field (Material style) */
+.rule-field {
+  position: relative;
   flex: 1;
+  min-width: 0;
+}
+
+.rule-field input {
+  width: 100%;
+  height: 56px;
+  padding: 24px 14px 8px;
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  background-color: var(--bg-input);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.rule-field input:focus {
+  border-color: var(--text-link);
+  background-color: var(--bg-card);
+}
+
+.rule-field label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: top 0.15s ease, transform 0.15s ease, font-size 0.15s ease,
+    color 0.15s ease;
+}
+
+.rule-field input:focus + label,
+.rule-field input:not(:placeholder-shown) + label {
+  top: 10px;
+  transform: none;
+  font-size: 11px;
+}
+
+.rule-field input:focus + label {
+  color: var(--text-link);
 }
 
 .field-group {
@@ -297,7 +340,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 20px;
+  flex-shrink: 0;
 }
 
 .save-btn,

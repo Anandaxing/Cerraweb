@@ -29,7 +29,7 @@ body {
   width: var(--body-w);
   height: auto;
   overflow: hidden;
-  padding: 28px 24px 32px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -98,7 +98,6 @@ nav .icon-container > h1 {
 .dashboard .metrics-container h1 {
   font-size: 64px;
   font-weight: bold;
-  line-height: 52px;
 }
 
 .dashboard .metrics-container > p {
@@ -144,7 +143,8 @@ nav .icon-container > h1 {
   display: flex;
   flex-direction: column;
   border-radius: 32px; 
-  overflow: hidden
+  overflow: hidden;
+  gap: 2px;
 }
 
 /* The button */
@@ -154,7 +154,7 @@ nav .icon-container > h1 {
   height: 100%;
   background: var(--card-light);
   color: var(--primary-button-light);
-  font-size: 12px;
+  font-size: 14px;
   border: none;
   outline: none;
   cursor: pointer;
@@ -166,7 +166,6 @@ nav .icon-container > h1 {
 
 /* Recommendation list container */
 .dashboard .recommendation-list {
-  padding: 20px 12px;
   background: var(--card-light);
 }
 

@@ -316,36 +316,6 @@ body {
   background-color: var(--bg-card);
 }
 
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.field-group input {
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border-input);
-  background-color: var(--bg-input);
-  font-size: 14px;
-  color: var(--text-primary);
-  outline: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-  box-sizing: border-box;
-}
-
-.field-group input:focus {
-  border-color: var(--text-link);
-  background-color: #ffffff;
-}
-
 .rule-actions {
   display: flex;
   align-items: center;

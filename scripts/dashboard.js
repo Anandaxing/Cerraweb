@@ -9,32 +9,37 @@ const modalSubmitBtn = document.getElementById("modalSubmitBtn");
 const modalBlockedUrl = document.getElementById("modalBlockedUrl");
 const modalRedirectUrl = document.getElementById("modalRedirectUrl");
 
+function createListComponent(rule) {
+  const listHTML = document.createElement("li");
+  listHTML.setAttribute("data-key", rule.id);
+  listHTML.classList.add("list-tag");
+  listHTML.innerHTML = `
+      <div class="rule-fields">
+        <div class="rule-field">
+          <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
+            .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
+            .replace(/\(\[\/\?#\]\|\$\)$/, "")
+            .replace("\\", "")
+          }" />
+          <label for="input-url-${rule.id}">Blocked *</label>
+        </div>
+        <div class="rule-field">
+          <input id="redirect-url-${rule.id}" type="text" placeholder=" " value="${rule.action?.redirect?.url ?? ""}" />
+          <label for="redirect-url-${rule.id}">Redirect</label>
+        </div>
+      </div>
+      <div class="rule-actions">
+        <button class="delete-btn">Delete</button>
+        <button class="save-btn">Save</button>
+      </div>
+    `;
+  return listHTML;
+}
+
 async function loadURL() {
   const rules = await chrome.declarativeNetRequest.getDynamicRules();
   rules.map((rule) => {
-    const listHTML = document.createElement("li");
-    listHTML.setAttribute("data-key", rule.id);
-    listHTML.classList.add("list-tag");
-    listHTML.innerHTML = `
-        <div class="rule-fields">
-          <div class="rule-field">
-            <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
-              .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-              .replace(/\(\[\/\?#\]\|\$\)$/, "")
-              .replace("\\", "")
-            }" />
-            <label for="input-url-${rule.id}">Blocked *</label>
-          </div>
-          <div class="rule-field">
-            <input id="redirect-url-${rule.id}" type="text" placeholder=" " value="${rule.action?.redirect?.url ?? ""}" />
-            <label for="redirect-url-${rule.id}">Redirect</label>
-          </div>
-        </div>
-        <div class="rule-actions">
-          <button class="delete-btn">Delete</button>
-          <button class="save-btn">Save</button>
-        </div>
-      `;
+    let listHTML = createListComponent(rule);
     mainListContainer.appendChild(listHTML);
   });
 }
@@ -156,7 +161,10 @@ async function handleBlockSubmit() {
 
   const newRuleId = await saveURL(blocked, redirect);
   if (newRuleId) {
-    await loadURL();
+    const rules = await chrome.declarativeNetRequest.getDynamicRules();
+    const rule = rules.find(rule => rule.id === newRuleId);
+    const listHTML = createListComponent(rule);
+    mainListContainer.appendChild(listHTML);
     closeModal();
   } else {
     console.error("Error: could not save URL");

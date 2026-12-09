@@ -11,6 +11,12 @@ const modalRedirectUrl = document.getElementById("modalRedirectUrl");
 const confirmModal = document.getElementById("confirmModal");
 const confirmCancelBtn = document.getElementById("confirmCancelBtn");
 const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+const counter = document.getElementById("blockedCount");
+
+function reloadCount(number) {
+  let countValue = parseInt(counter.innerText);
+  counter.innerText = countValue + number;
+}
 
 function createListComponent(rule) {
   const listHTML = document.createElement("li");
@@ -36,6 +42,7 @@ function createListComponent(rule) {
         <button class="save-btn poppins-semibold" disabled>Save</button>
       </div>
     `;
+  reloadCount(1);
   return listHTML;
 }
 
@@ -97,6 +104,7 @@ async function removeURL(id) {
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: [id],
   });
+  reloadCount(-1);
   return true;
 }
 

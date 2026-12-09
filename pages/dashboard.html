@@ -162,19 +162,21 @@
     aria-modal="true"
     aria-labelledby="confirmTitle"
   >
-    <div class="card modal-card">
+    <div class="card modal-card poppins-regular">
       <div class="modal-header">
         <h2 id="confirmTitle">Delete site</h2>
       </div>
 
       <div class="modal-form">
         <p>Delete this blocked site?</p>
-        <button type="button" id="confirmCancelBtn" class="pill-btn modal-submit-btn">
-          Cancel
-        </button>
-        <button type="button" id="confirmDeleteBtn" class="pill-btn modal-submit-btn">
-          Delete
-        </button>
+        <div>
+          <button type="button" id="confirmCancelBtn" class="modal-cancel-btn modal-submit-btn">
+            Cancel
+          </button>
+          <button type="button" id="confirmDeleteBtn" class="modal-delete-btn modal-submit-btn">
+            Yes, delete
+          </button>
+        </div>
       </div>
     </div>
   </div>

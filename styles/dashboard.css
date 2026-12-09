@@ -17,6 +17,7 @@
   --divider: #eef2f6;
   --radius-card: 28px;
   --btn-blue-text: #fff;
+  --crimson: #DC143C;
 }
 
 * {
@@ -233,6 +234,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 0;
+  gap: 3px;
 }
 
 .list-tag {
@@ -241,7 +243,6 @@ body {
   justify-content: space-between;
   gap: 20px;
   padding: 20px 28px;
-  border-bottom: 1px solid var(--divider);
   background: var(--bg-card);
 }
 
@@ -379,11 +380,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .modal-header h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -391,12 +392,41 @@ body {
 .modal-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+}
+
+.modal-form p {
+  font-size: 14px;
+}
+
+.modal-form div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-cancel-btn {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.modal-delete-btn {
+  background: var(--crimson);
+  color: var(--bg-card);
+}
+
+.modal-delete-btn:hover,
+.modal-cancel-btn:hover {
+  filter: brightness(0.95);
 }
 
 .modal-submit-btn {
   width: 100%;
   justify-content: center;
   padding: 13px 22px;
-  margin-top: 4px;
+  border-radius: 64px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: filter 0.15s ease;
 }

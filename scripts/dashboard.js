@@ -32,8 +32,8 @@ function createListComponent(rule) {
         </div>
       </div>
       <div class="rule-actions">
-        <button class="delete-btn">Delete</button>
-        <button class="save-btn" disabled>Save</button>
+        <button class="delete-btn poppins-semibold">Delete</button>
+        <button class="save-btn poppins-semibold" disabled>Save</button>
       </div>
     `;
   return listHTML;

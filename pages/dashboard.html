@@ -87,6 +87,56 @@
         </div>
       </section>
 
+      <!-- Search Bar Container -->
+      <!-- Search Bar Container -->
+      <div class="search-container card">
+        <svg
+          class="search-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      
+        <input
+          id="searchInput"
+          type="text"
+          class="search-input poppins-regular"
+          placeholder="Search blocked or redirected websites..."
+          aria-label="Search blocked websites"
+          autocomplete="off"
+        />
+      
+        <button
+          type="button"
+          id="clearSearchBtn"
+          class="icon-btn search-clear-btn hidden"
+          aria-label="Clear search"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
       <!-- Bottom Card: Editable Block List -->
       <section class="card block-list">
         <ul id="main-list-container"></ul>

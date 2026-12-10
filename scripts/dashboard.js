@@ -1,4 +1,6 @@
 //
+import { reloadCount } from "./counter.js";
+
 const blockListContainer = document.getElementsByClassName("block-list")[0];
 const deleteBtn = blockListContainer.querySelectorAll(".delete-btn");
 const saveBtn = blockListContainer.querySelectorAll(".save-btn");
@@ -11,12 +13,6 @@ const modalRedirectUrl = document.getElementById("modalRedirectUrl");
 const confirmModal = document.getElementById("confirmModal");
 const confirmCancelBtn = document.getElementById("confirmCancelBtn");
 const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
-const counter = document.getElementById("blockedCount");
-
-function reloadCount(number) {
-  let countValue = parseInt(counter.innerText);
-  counter.innerText = countValue + number;
-}
 
 function createListComponent(rule) {
   const listHTML = document.createElement("li");
@@ -42,7 +38,7 @@ function createListComponent(rule) {
         <button class="save-btn poppins-semibold" disabled>Save</button>
       </div>
     `;
-  reloadCount(1);
+  reloadCount();
   return listHTML;
 }
 

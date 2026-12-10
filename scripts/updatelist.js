@@ -1,3 +1,5 @@
+import { reloadCount } from "./counter.js";
+
 export async function saveURL(blockedURL, redirectURL = "", id = null) {
   // Clean the domain
   const cleanDomain = blockedURL

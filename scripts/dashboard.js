@@ -52,14 +52,14 @@ let timeout;
 searchInput.addEventListener("input", (e) => {
   clearTimeout(timeout);
   timeout = setTimeout(() => {
-    if (e.target.value) clearSearchBtn.classList.remove("hidden");
-    else clearSearchBtn.classList.add("hidden");
+    if (e.target.value && e.target.value != "") clearSearchBtn.classList.remove("hidden");
     console.log("input fired: ", e.target.value);
   }, 500);
 });
 
 clearSearchBtn.addEventListener('click', () => {
   searchInput.value = "";
+  clearSearchBtn.classList.add("hidden");
 })
 
 loadURL();

@@ -3,7 +3,10 @@
   "description": "Lorem ipsum",
   "version": "0.0.1",
   "manifest_version": 3,
-  "permissions": ["declarativeNetRequest"],
+  "permissions": [
+    "declarativeNetRequest",
+    "browsingData"
+  ],
   "host_permissions": ["<all_urls>"],
   "action": {
     "default_popup": "/popup/popup.html",

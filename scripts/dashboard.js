@@ -15,8 +15,7 @@ export function createListComponent(rule) {
           <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
             .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
             .replace(/\(\[\/\?#\]\|\$\)$/, "")
-            .replace("\\", "")
-          }" />
+            .replace("\\", "")}" />
           <label for="input-url-${rule.id}">Blocked *</label>
         </div>
         <div class="rule-field">
@@ -33,12 +32,75 @@ export function createListComponent(rule) {
   return listHTML;
 }
 
-async function loadURL() {
-  const rules = await chrome.declarativeNetRequest.getDynamicRules();
+async function loadURL(rules = null) {
+  if (!rules) rules = await chrome.declarativeNetRequest.getDynamicRules();
   rules.map((rule) => {
     let listHTML = createListComponent(rule);
     mainListContainer.appendChild(listHTML);
   });
+}
+
+function getNgrams(text, n = 3) {
+  const grams = new Set();
+  for (let i = 0; i < text.length - n; i++) {
+    grams.add(text.slice(i, i + n));
+  }
+  return grams;
+}
+
+function scoreMatch(query, targetURL, n = 3) {
+  if (!query) return 1;
+  if (query.length < n) {
+    return targetURL.includes(query) ? 1 : 0;
+  }
+
+  const queryGrams = getNgrams(query);
+  const targetGrams = getNgrams(targetURL);
+
+  let hits = 0;
+  for (const gram of queryGrams) {
+    if (targetGrams.has(gram)) hits++;
+  }
+  return hits / queryGrams.size;
+}
+
+function extractDomain(rule, isRedirect) {
+  if (isRedirect) {
+    return rule.action.redirect?.url
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "")
+      .split(/[/?#]/)[0];
+  }
+  return rule.condition.regexFilter
+    .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
+    .replace(/\(\[\/\?#\]\|\$\)$/, "")
+    .replace("\\", "");
+}
+
+async function searchURL(url, threshold = 0.4) {
+  const cleanedURL = url
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .split(/[/?#]/)[0];
+
+  const rules = await chrome.declarativeNetRequest.getDynamicRules();
+
+  return rules.map((rule) => {
+    const domain = extractDomain(rule);
+    const redirect = extractDomain(rule, true);
+    const score = Math.max(
+      scoreMatch(cleanedURL, domain),
+      scoreMatch(cleanedURL, redirect ?? "")
+    );
+    return { rule, score };
+  })
+    .filter(item => item.score >= threshold)
+    .sort((a, b) => b.score - a.score)
+    .map(item => item.rule);
 }
 
 // Enable the Save button once a field in the row is edited
@@ -51,16 +113,19 @@ document.body.addEventListener("input", (e) => {
 let timeout;
 searchInput.addEventListener("input", (e) => {
   clearTimeout(timeout);
-  timeout = setTimeout(() => {
+  timeout = setTimeout(async () => {
     if (e.target.value && e.target.value != "") clearSearchBtn.classList.remove("hidden");
-    console.log("input fired: ", e.target.value);
+    const results = await searchURL(e.target.value);
+    console.log(results);
+    mainListContainer.innerHTML = "";
+    loadURL(results);
   }, 500);
 });
 
-clearSearchBtn.addEventListener('click', () => {
+clearSearchBtn.addEventListener("click", () => {
   searchInput.value = "";
   clearSearchBtn.classList.add("hidden");
-})
+});
 
 loadURL();
 

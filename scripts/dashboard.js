@@ -28,15 +28,16 @@ export function createListComponent(rule) {
         <button class="save-btn poppins-semibold" disabled>Save</button>
       </div>
     `;
-  reloadCount();
   return listHTML;
 }
 
 async function loadURL(rules = null) {
   if (!rules) rules = await chrome.declarativeNetRequest.getDynamicRules();
+  reloadCount(0);
   rules.map((rule) => {
     let listHTML = createListComponent(rule);
     mainListContainer.appendChild(listHTML);
+    reloadCount();
   });
 }
 
@@ -116,7 +117,6 @@ searchInput.addEventListener("input", (e) => {
   timeout = setTimeout(async () => {
     if (e.target.value && e.target.value != "") clearSearchBtn.classList.remove("hidden");
     const results = await searchURL(e.target.value);
-    console.log(results);
     mainListContainer.innerHTML = "";
     loadURL(results);
   }, 500);

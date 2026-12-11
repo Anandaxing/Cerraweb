@@ -1,6 +1,7 @@
 // Delete confirmation
 import { saveURL, removeURL } from "./updatelist.js";
 import { createListComponent } from "./dashboard.js";
+import { reloadCount } from "./counter.js";
 
 const confirmCancelBtn = document.getElementById("confirmCancelBtn");
 const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
@@ -123,6 +124,7 @@ async function handleBlockSubmit() {
     const rule = rules.find(rule => rule.id === newRuleId);
     const listHTML = createListComponent(rule);
     mainListContainer.appendChild(listHTML);
+    reloadCount();
     closeModal();
   } else {
     console.error("Error: could not save URL");

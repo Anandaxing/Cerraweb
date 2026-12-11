@@ -51,7 +51,7 @@ function getNgrams(text, n = 3) {
 
 function scoreMatch(query, targetURL, n = 3) {
   if (!query) return 1;
-  if (query.length < n) {
+  if (query.length <= n) {
     return targetURL.includes(query) ? 1 : 0;
   }
 

@@ -1,3 +1,11 @@
+.topbar div {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
 /* Activity page: overall ring diagram and website ranking */
 
 .back-link {

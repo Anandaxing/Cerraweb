@@ -127,6 +127,11 @@ clearSearchBtn.addEventListener("click", () => {
   clearSearchBtn.classList.add("hidden");
 });
 
+// Open the activity page from the activity card footer
+document.getElementById("viewActivityBtn").addEventListener("click", () => {
+  window.location.href = "activity.html";
+});
+
 loadURL();
 
 //

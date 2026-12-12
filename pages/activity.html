@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../styles/dashboard.css" />
+    <link rel="stylesheet" href="../styles/activity.css" />
+    <link rel="stylesheet" href="../styles/fontfamily.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Cerraweb - Website activity</title>
+  </head>
+  <body>
+    <div class="dashboard-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="brand">
+          <img
+            src="/assets/cerraweb-icon.png"
+            alt="Cerraweb Logo"
+            class="brand-logo"
+          />
+          <h1>Cerraweb</h1>
+        </div>
+        <a class="back-link poppins-regular" href="dashboard.html">Back to dashboard</a>
+      </header>
+
+      <!-- Overall activity -->
+      <section class="card overview-card">
+        <div>
+          <h2 class="section-title">Overall activity</h2>
+          <p class="section-hint poppins-regular">
+            Total time you spent on websites
+          </p>
+        </div>
+
+        <div class="overview-body">
+          <div
+            class="ring"
+            role="img"
+            aria-label="Ring chart: 44 hours in total, split by website"
+          >
+            <div class="ring-center">
+              <span class="ring-total">44h</span>
+              <span class="ring-caption poppins-regular">in total</span>
+            </div>
+          </div>
+
+          <ul class="legend poppins-regular">
+            <li>
+              <span class="legend-dot dot-1"></span>
+              google.com
+              <span class="legend-value">16h</span>
+            </li>
+            <li>
+              <span class="legend-dot dot-2"></span>
+              youtube.com
+              <span class="legend-value">12h</span>
+            </li>
+            <li>
+              <span class="legend-dot dot-3"></span>
+              facebook.com
+              <span class="legend-value">10h</span>
+            </li>
+            <li>
+              <span class="legend-dot dot-4"></span>
+              Other sites
+              <span class="legend-value">6h</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Website usage ranking -->
+      <section class="card ranking-card">
+        <div class="ranking-header">
+          <h2 class="section-title">Website usage ranking</h2>
+        </div>
+
+        <ol class="ranking-list poppins-regular">
+          <li class="ranking-row">
+            <span class="rank-number">1</span>
+            <div class="activity-site">
+              <img src="/assets/cerraweb-icon.png" alt="" class="site-icon" />
+              <span class="site-name">google.com</span>
+            </div>
+            <span class="site-duration">16 hours</span>
+          </li>
+
+          <li class="ranking-row">
+            <span class="rank-number">2</span>
+            <div class="activity-site">
+              <div class="site-icon placeholder-icon">
+                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
+              </div>
+              <span class="site-name">youtube.com</span>
+            </div>
+            <span class="site-duration">12 hours</span>
+          </li>
+
+          <li class="ranking-row">
+            <span class="rank-number">3</span>
+            <div class="activity-site">
+              <div class="site-icon placeholder-icon">
+                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
+              </div>
+              <span class="site-name">facebook.com</span>
+            </div>
+            <span class="site-duration">10 hours</span>
+          </li>
+
+          <li class="ranking-row">
+            <span class="rank-number">4</span>
+            <div class="activity-site">
+              <div class="site-icon placeholder-icon">
+                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
+              </div>
+              <span class="site-name">instagram.com</span>
+            </div>
+            <span class="site-duration">4 hours</span>
+          </li>
+
+          <li class="ranking-row">
+            <span class="rank-number">5</span>
+            <div class="activity-site">
+              <div class="site-icon placeholder-icon">
+                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
+              </div>
+              <span class="site-name">reddit.com</span>
+            </div>
+            <span class="site-duration">2 hours</span>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </body>
+</html>

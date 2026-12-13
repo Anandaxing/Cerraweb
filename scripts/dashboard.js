@@ -104,6 +104,25 @@ async function searchURL(url, threshold = 0.4) {
     .map(item => item.rule);
 }
 
+async function performSearchInput(inputValue) {
+  if (inputValue && inputValue != "") clearSearchBtn.classList.remove("hidden");
+  const results = await searchURL(inputValue);
+  mainListContainer.innerHTML = "";
+  if (results.length === 0) {
+    mainListContainer.innerHTML = `
+    <li>
+      <div>
+        <h2>
+          URL(s) not found!
+        </h2>
+      </div>
+    </li>
+    `;
+    return;
+  }
+  loadURL(results);
+}
+
 // Enable the Save button once a field in the row is edited
 document.body.addEventListener("input", (e) => {
   const row = e.target.closest(".list-tag");
@@ -115,15 +134,13 @@ let timeout;
 searchInput.addEventListener("input", (e) => {
   clearTimeout(timeout);
   timeout = setTimeout(async () => {
-    if (e.target.value && e.target.value != "") clearSearchBtn.classList.remove("hidden");
-    const results = await searchURL(e.target.value);
-    mainListContainer.innerHTML = "";
-    loadURL(results);
+    await performSearchInput(e.target.value)
   }, 500);
 });
 
-clearSearchBtn.addEventListener("click", () => {
+clearSearchBtn.addEventListener("click", (e) => {
   searchInput.value = "";
+  performSearchInput("");
   clearSearchBtn.classList.add("hidden");
 });
 

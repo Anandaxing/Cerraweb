@@ -485,3 +485,25 @@ body {
 .list-tag.hidden {
   display: none;
 }
+
+.notFoundContainer {
+  background: var(--bg-card);
+  padding: 20px 0;
+}
+
+.notFoundContainer div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.notFoundContainer h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.notFoundContainer p {
+  font-size: 14px;
+  color: var(--text-muted);
+}

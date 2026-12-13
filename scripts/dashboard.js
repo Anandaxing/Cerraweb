@@ -110,11 +110,14 @@ async function performSearchInput(inputValue) {
   mainListContainer.innerHTML = "";
   if (results.length === 0) {
     mainListContainer.innerHTML = `
-    <li>
+    <li class="notFoundContainer">
       <div>
         <h2>
-          URL(s) not found!
+          No Result Found!
         </h2>
+        <p>
+          The URL you are looking for doesn't exist or has been modified
+        </p>
       </div>
     </li>
     `;
@@ -138,7 +141,7 @@ searchInput.addEventListener("input", (e) => {
   }, 500);
 });
 
-clearSearchBtn.addEventListener("click", (e) => {
+clearSearchBtn.addEventListener("click", () => {
   searchInput.value = "";
   performSearchInput("");
   clearSearchBtn.classList.add("hidden");

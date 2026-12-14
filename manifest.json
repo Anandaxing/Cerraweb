@@ -5,7 +5,11 @@
   "manifest_version": 3,
   "permissions": [
     "declarativeNetRequest",
-    "browsingData"
+    "browsingData",
+    "storage",
+    "idle",
+    "tabs",
+    "alarms"
   ],
   "host_permissions": ["<all_urls>"],
   "action": {

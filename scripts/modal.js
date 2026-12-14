@@ -123,7 +123,7 @@ async function handleBlockSubmit() {
     const rules = await chrome.declarativeNetRequest.getDynamicRules();
     const rule = rules.find(rule => rule.id === newRuleId);
     const listHTML = createListComponent(rule);
-    mainListContainer.appendChild(listHTML);
+    mainListContainer.prepend(listHTML);
     reloadCount();
     closeModal();
   } else {

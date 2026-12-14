@@ -36,7 +36,7 @@ async function loadURL(rules = null) {
   reloadCount(0);
   rules.map((rule) => {
     let listHTML = createListComponent(rule);
-    mainListContainer.appendChild(listHTML);
+    mainListContainer.prepend(listHTML);
     reloadCount();
   });
 }

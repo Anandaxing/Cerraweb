@@ -1,0 +1,58 @@
+
+
+function extractDomain(url) {
+  if (!url) return null;
+  try {
+    const { protocol, hostname } = new URL(url);
+    if (protocol !== "http:" && protocol !== "https:") return null;
+    return hostname.replace(/^www\./i, "").toLowerCase();
+  } catch (err) {
+    console.error("Error: ", err);
+    return null;
+  }
+}
+
+async function logActiveDomain() {
+  const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  const domain = extractDomain(tab?.url);
+  console.log(domain);
+}
+
+function getTodayKey() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+async function flushSession() {
+  const { activeSession } = await chrome.storage.session.get("activeSession");
+  if (!activeSession) return;
+
+  const elapsedMs = Date.now() - activeSession.startTime;
+
+  if (elapsedMs > 0) {
+    const today = getTodayKey();
+    const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
+    const dayData = usageByDate[today] ?? {};
+    dayData[activeSession.domain] = (dayData[activeSession.domain] ?? 0) + elapsedMs;
+    usageByDate[today] = dayData;
+
+    await chrome.storage.local.set({ usageByDate });
+    console.log(`[Cerraweb] saved +${Math.round(elapsedMs / 1000)}s for ${activeSession.domain}`);
+  }
+}
+
+// Runs when the user switch to another tab
+chrome.tabs.onActivated.addListener(() => {
+  logActiveDomain();
+});
+
+
+// Runs when the active tab navigates to a new URL
+chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
+  if (tab.active && changeInfo.url) {
+    logActiveDomain();
+  }
+})

@@ -20,7 +20,7 @@
     </nav>
     <div class="dashboard poppins-regular">
       <div class="metrics-container">
-        <h1 class="inter-regular">120</h1>
+        <h1 class="inter-regular" id="counter">120</h1>
         <p>Sites have been blocked so far</p>
         <button class="block-button">
           <div class="plus-icon-container">
@@ -33,7 +33,7 @@
       </div>
       <div class="recommendation-container">
         <div class="recommendation-list">
-          <ul>
+          <ul id="recommendation-tag">
             <recommendation-card>
               <span slot="web-icon">
                 <img src="../assets/cerraweb-icon.png" alt="icon">
@@ -58,7 +58,7 @@
       </div>
     </div>
     <div class="blocked-list poppins-regular">
-      <ul>
+      <ul id="blocked-tag">
         <blocked-card>
           <span slot="web-icon">
             <img src="../assets/cerraweb-icon.png" alt="web-icon">
@@ -92,9 +92,6 @@
           <span slot="redirect-url">https://github.com/Anandaxing</span>
         </blocked-card>
         <blocked-card>
-          <span slot="web-icon">
-            <img src="../assets/cerraweb-icon.png" alt="web-icon">
-          </span>
           <span slot="web-domain">Youtube.com</span>
           <span slot="domain-ranges">*://youtube.com/*</span>
           <span slot="redirect-url">https://github.com/Anandaxing</span>

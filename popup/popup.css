@@ -232,3 +232,13 @@ footer div {
   display: flex;
   gap: 16px;
 }
+
+.notFoundContainer h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.notFoundContainer p {
+  font-size: 14px;
+  color: var(--text-muted);
+}

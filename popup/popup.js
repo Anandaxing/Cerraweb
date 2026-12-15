@@ -3,10 +3,32 @@ const blockedList = await fetch("/components/blockedlist.html");
 const recommendationListHTML = await recommendationList.text();
 const blockedListHTML = await blockedList.text();
 
+const counter = document.getElementById("counter");
+const mainTag = document.getElementById("blocked-tag");
 const recommendationListTemplate = document.createElement("template");
 const blockedListTemplate = document.createElement("template");
 blockedListTemplate.innerHTML = blockedListHTML;
 recommendationListTemplate.innerHTML = recommendationListHTML;
+
+function createBlockedListHTML(webDomain, webURL, redirectURL) {
+  const generateHTML = document.createElement("blocked-card");
+  generateHTML.innerHTML = `
+      <span slot="web-domain">${webDomain}</span>
+      <span slot="domain-ranges">${webURL}</span>
+      <span slot="redirect-url">${redirectURL ?? "N/A"}</span>
+  `;
+  return generateHTML;
+}
+
+function createNotFoundComponent() {
+  const generateHTML = `
+    <li class="notFoundContainer">
+      <h2>No URL Available!</h2>
+      <p>Let's create one</p>
+    </li>
+  `;
+  return generateHTML;
+}
 
 class RecommendationCard extends HTMLElement {
   constructor() {
@@ -30,6 +52,35 @@ customElements.define("recommendation-card", RecommendationCard);
 customElements.define("blocked-card", BlockedCard);
 
 const viewMoreBtn = document.getElementById("view-more-btn");
-viewMoreBtn.addEventListener('click', function () {
-  chrome.tabs.create({url: '../pages/dashboard.html'});
+viewMoreBtn.addEventListener("click", function () {
+  chrome.tabs.create({ url: "../pages/dashboard.html" });
 });
+
+async function loadData() {
+  const rules = await chrome.declarativeNetRequest.getDynamicRules();
+  const numberOfRules = rules.length;
+  counter.innerText = numberOfRules;
+  mainTag.innerHTML = "";
+
+  if (numberOfRules > 0) {
+    rules.map((rule) => {
+      const hostname = rule.condition.regexFilter
+        .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
+        .replace(/\(\[\/\?#\]\|\$\)$/, "")
+        .replace("\\", "");
+      const webURL = `https://${hostname}/*`;
+      const redirectURL = rule.action.redirect?.url ?? null;
+      const generatedHTML = createBlockedListHTML(
+        hostname,
+        webURL,
+        redirectURL,
+      );
+      mainTag.prepend(generatedHTML);
+    });
+    return;
+  }
+
+  mainTag.innerHTML = createNotFoundComponent();
+}
+
+loadData();

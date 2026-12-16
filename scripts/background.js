@@ -12,10 +12,14 @@ function extractDomain(url) {
   }
 }
 
-async function logActiveDomain() {
+async function syncActiveTab() {
+  await flushSession();
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   const domain = extractDomain(tab?.url);
-  console.log(domain);
+
+  if (domain) {
+    await startSession(domain);
+  }
 }
 
 function getTodayKey() {
@@ -42,17 +46,24 @@ async function flushSession() {
     await chrome.storage.local.set({ usageByDate });
     console.log(`[Cerraweb] saved +${Math.round(elapsedMs / 1000)}s for ${activeSession.domain}`);
   }
+  await chrome.storage.session.remove("activeSession");
 }
 
+async function startSession(domain) {
+  await chrome.storage.session.set({
+    activeSession: { domain, startTime: Date.now() }
+  });
+  console.log(`[Cerraweb] tracking: ${domain}`);
+}
 // Runs when the user switch to another tab
 chrome.tabs.onActivated.addListener(() => {
-  logActiveDomain();
+  syncActiveTab();
 });
 
 
 // Runs when the active tab navigates to a new URL
 chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
   if (tab.active && changeInfo.url) {
-    logActiveDomain();
+    syncActiveTab();
   }
 })

@@ -5,11 +5,19 @@
   "manifest_version": 3,
   "permissions": [
     "declarativeNetRequest",
-    "browsingData"
+    "browsingData",
+    "storage",
+    "idle",
+    "tabs",
+    "alarms"
   ],
   "host_permissions": ["<all_urls>"],
   "action": {
     "default_popup": "/popup/popup.html",
     "default_icon": "/assets/cerraweb-icon.png"
+  },
+  "background": {
+    "service_worker": "scripts/background.js",
+    "type": "module"
   }
 }

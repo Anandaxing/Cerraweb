@@ -1,4 +1,4 @@
-
+const IDLE_SECONDS = 60;
 
 function extractDomain(url) {
   if (!url) return null;
@@ -14,6 +14,10 @@ function extractDomain(url) {
 
 async function syncActiveTab() {
   await flushSession();
+
+  const idleState = await chrome.idle.queryState(IDLE_SECONDS);
+  if (idleState !== "active") return;
+  
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   const domain = extractDomain(tab?.url);
 
@@ -55,6 +59,7 @@ async function startSession(domain) {
   });
   console.log(`[Cerraweb] tracking: ${domain}`);
 }
+
 // Runs when the user switch to another tab
 chrome.tabs.onActivated.addListener(() => {
   syncActiveTab();
@@ -66,4 +71,28 @@ chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
   if (tab.active && changeInfo.url) {
     syncActiveTab();
   }
-})
+});
+
+// Set how many seconds of inactivity counts as idle
+chrome.idle.setDetectionInterval(IDLE_SECONDS);
+
+// Runs when you switch away from chrome or focus a chrome view
+chrome.windows.onFocusChanged.addListener((windowId) => {
+  if (windowId === chrome.windows.WINDOW_ID_NONE) {
+    console.log("[Cerraweb] Left Chrome - Pausing");
+    flushSession();
+  } else {
+    syncActiveTab();
+  }
+});
+
+// Runs when you go AFK, lock your screen, or come back
+chrome.idle.onStateChanged.addListener((state) => {
+  if (state === "active") {
+    console.log("[Cerraweb] User active - resuming");
+    syncActiveTab();
+  } else {
+    console.log(`[Cerraweb] User ${state} - pausing`);
+    flushSession();
+  }
+});

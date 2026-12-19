@@ -15,7 +15,7 @@ export function createListComponent(rule) {
           <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
             .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
             .replace(/\(\[\/\?#\]\|\$\)$/, "")
-            .replace("\\", "")}" />
+            .replaceAll("\\", "")}" />
           <label for="input-url-${rule.id}">Blocked *</label>
         </div>
         <div class="rule-field">

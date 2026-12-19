@@ -1,4 +1,5 @@
 const IDLE_SECONDS = 60;
+const ALARM_NAME = "flush-usage";
 
 function extractDomain(url) {
   if (!url) return null;
@@ -34,7 +35,7 @@ function getTodayKey() {
   return `${y}-${m}-${d}`;
 }
 
-async function flushSession() {
+async function flushSession(keepRunning = false) {
   const { activeSession } = await chrome.storage.session.get("activeSession");
   if (!activeSession) return;
 
@@ -49,6 +50,13 @@ async function flushSession() {
 
     await chrome.storage.local.set({ usageByDate });
     console.log(`[Cerraweb] saved +${Math.round(elapsedMs / 1000)}s for ${activeSession.domain}`);
+  }
+
+  if (keepRunning) {
+    await chrome.storage.session.set({
+      activeSession: { domain: activeSession.domain, startTime: now }
+    });
+    return;
   }
   await chrome.storage.session.remove("activeSession");
 }
@@ -73,9 +81,6 @@ chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
   }
 });
 
-// Set how many seconds of inactivity counts as idle
-chrome.idle.setDetectionInterval(IDLE_SECONDS);
-
 // Runs when you switch away from chrome or focus a chrome view
 chrome.windows.onFocusChanged.addListener((windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE) {
@@ -94,5 +99,30 @@ chrome.idle.onStateChanged.addListener((state) => {
   } else {
     console.log(`[Cerraweb] User ${state} - pausing`);
     flushSession();
+  }
+});
+
+function initTracker() {
+  chrome.idle.setDetectionInterval(IDLE_SECONDS);
+  chrome.alarms.create(ALARM_NAME, { periodInMinutes: 1 });
+  syncActiveTab();
+}
+
+// Runs when the extension is installed/reloaded or when chrome starts 
+chrome.runtime.onInstalled.addListener(initTracker);
+chrome.runtime.onStartup.addListener(initTracker);
+
+// Runs every 1 minute to save ongoing single-tab sessions 
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === ALARM_NAME) {
+    flushSession(true);
+  }
+});
+
+// Lets activity.html request an immediate save before reading usageByDate
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message?.type === "FLUSH_USAGE") {
+    flushSession(true).then(() => { sendResponse({ ok: true }) });
+    return true; // Keeps the message channel open for async sendResponse
   }
 });

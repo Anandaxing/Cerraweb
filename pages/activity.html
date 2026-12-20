@@ -30,9 +30,15 @@
           />
           <h1>Cerraweb</h1>
         </div>
-        <div>       
-          <a class="back-link poppins-regular" href="dashboard.html">Back to dashboard</a>
-          <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle theme">
+        <div>
+          <a class="back-link poppins-regular" href="dashboard.html"
+            >Back to dashboard</a
+          >
+          <button
+            id="themeToggleBtn"
+            class="icon-btn"
+            aria-label="Toggle theme"
+          >
             <img src="../assets/sun.svg" alt="theme-btn" />
           </button>
         </div>
@@ -57,6 +63,12 @@
               <span class="ring-total">44h</span>
               <span class="ring-caption poppins-regular">in total</span>
             </div>
+          </div>
+
+          <div class="filters">
+            <button class="filter-btn active" data-range="today">Today</button>
+            <button class="filter-btn" data-range="7d">Last 7 Days</button>
+            <button class="filter-btn" data-range="all">All Time</button>
           </div>
 
           <ul class="legend poppins-regular">
@@ -90,7 +102,8 @@
           <h2 class="section-title">Website usage ranking</h2>
         </div>
 
-        <ol class="ranking-list poppins-regular">
+        <p id="total-time">Loading...</p>
+        <ol class="ranking-list poppins-regular" id="domain-list">
           <li class="ranking-row">
             <span class="rank-number">1</span>
             <div class="activity-site">
@@ -147,4 +160,5 @@
       </section>
     </div>
   </body>
+  <script src="../scripts/activity.js" type="module"></script>
 </html>

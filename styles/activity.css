@@ -55,13 +55,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  background: conic-gradient(
-    from -90deg,
-    #2750d1 0 36.4%,
-    #6f95ea 0 63.6%,
-    #b9cdf5 0 86.4%,
-    #e6edfb 0 100%
-  );
+  background: #e6edfb;
 }
 
 .ring::before {
@@ -136,6 +130,51 @@
 .legend-value {
   margin-left: auto;
   color: var(--text-muted);
+}
+
+#total-time {
+  padding: 0 28px 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 28px 16px;
+}
+
+.filter-btn {
+  border: 2px solid var(--border-input);
+  border-radius: 999px;
+  padding: 8px 16px;
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--text-link);
+  color: var(--text-link);
+}
+
+.filter-btn.active {
+  background-color: var(--bg-btn-blue);
+  border-color: var(--bg-btn-blue);
+  color: var(--btn-blue-text);
+}
+
+.filter-btn.active:hover {
+  background-color: var(--bg-btn-blue-hover);
+  border-color: var(--bg-btn-blue-hover);
+  color: var(--btn-blue-text);
 }
 
 /* Section 2 - website usage ranking */

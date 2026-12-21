@@ -1,4 +1,4 @@
-import { getTodayKey } from "./utils.js";
+import { getTodayKey, getFaviconUrl } from "./utils.js";
 
 const totalEl = document.getElementById("total-time");
 const listEl = document.getElementById("domain-list");
@@ -127,6 +127,7 @@ function render() {
     li.innerHTML = `
       <span class="rank-number">${index++}</span>
         <div class="activity-site">
+          <img src="${getFaviconUrl(domain) ?? "/assets/img-placeholder.svg"}" alt="site-icon" class="site-icon" />
           <span class="site-name">${domain}</span>
         </div>
         <span class="site-duration">${formatDuration(ms)}</span>

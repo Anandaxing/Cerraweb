@@ -32,7 +32,6 @@ async function flushSession(keepRunning = false) {
     usageByDate[today] = dayData;
 
     await chrome.storage.local.set({ usageByDate });
-    console.log(`[Cerraweb] saved +${Math.round(elapsedMs / 1000)}s for ${activeSession.domain}`);
   }
 
   if (keepRunning) {

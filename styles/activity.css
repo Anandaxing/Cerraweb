@@ -216,3 +216,13 @@
   flex: 1;
   min-width: 0;
 }
+
+.site-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background-color: #e5e7eb; /* Soft gray so white icons stay visible */
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 4px;
+}

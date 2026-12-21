@@ -17,3 +17,11 @@ export function extractDomain(url) {
     return null;
   }
 }
+
+export function getFaviconUrl(domain, size = 32) {
+  const url = new URL(chrome.runtime.getURL("/_favicon/"));
+  url.searchParams.set("pageUrl", `https://${domain}`);
+  url.searchParams.set("size", size.toString());
+  return url.toString();
+}
+

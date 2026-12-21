@@ -1,4 +1,4 @@
-import { getTodayKey, extractDomain } from "./utils";
+import { getTodayKey, extractDomain } from "./utils.js";
 
 const IDLE_SECONDS = 60;
 const ALARM_NAME = "flush-usage";
@@ -21,7 +21,8 @@ async function flushSession(keepRunning = false) {
   const { activeSession } = await chrome.storage.session.get("activeSession");
   if (!activeSession) return;
 
-  const elapsedMs = Date.now() - activeSession.startTime;
+  const now = Date.now();
+  const elapsedMs = now - activeSession.startTime;
 
   if (elapsedMs > 0) {
     const today = getTodayKey();

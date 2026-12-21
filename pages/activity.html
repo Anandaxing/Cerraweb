@@ -35,6 +35,26 @@
             >Back to dashboard</a
           >
           <button
+            id="reloadBtn"
+            class="icon-btn"
+            aria-label="Reload activity"
+            title="Reload activity"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <button
             id="themeToggleBtn"
             class="icon-btn"
             aria-label="Toggle theme"
@@ -56,43 +76,17 @@
         <div class="overview-body">
           <div
             class="ring"
+            id="ring"
             role="img"
-            aria-label="Ring chart: 44 hours in total, split by website"
+            aria-label="Ring chart of today's top 3 websites"
           >
             <div class="ring-center">
-              <span class="ring-total">44h</span>
+              <span class="ring-total" id="ring-total">0m</span>
               <span class="ring-caption poppins-regular">in total</span>
             </div>
           </div>
 
-          <div class="filters">
-            <button class="filter-btn active" data-range="today">Today</button>
-            <button class="filter-btn" data-range="7d">Last 7 Days</button>
-            <button class="filter-btn" data-range="all">All Time</button>
-          </div>
-
-          <ul class="legend poppins-regular">
-            <li>
-              <span class="legend-dot dot-1"></span>
-              google.com
-              <span class="legend-value">16h</span>
-            </li>
-            <li>
-              <span class="legend-dot dot-2"></span>
-              youtube.com
-              <span class="legend-value">12h</span>
-            </li>
-            <li>
-              <span class="legend-dot dot-3"></span>
-              facebook.com
-              <span class="legend-value">10h</span>
-            </li>
-            <li>
-              <span class="legend-dot dot-4"></span>
-              Other sites
-              <span class="legend-value">6h</span>
-            </li>
-          </ul>
+          <ul class="legend poppins-regular" id="legend"></ul>
         </div>
       </section>
 
@@ -101,61 +95,14 @@
         <div class="ranking-header">
           <h2 class="section-title">Website usage ranking</h2>
         </div>
-
+        <div class="filters">
+          <button class="filter-btn active" data-range="today">Today</button>
+          <button class="filter-btn" data-range="7d">Last 7 Days</button>
+          <button class="filter-btn" data-range="all">All Time</button>
+        </div>
         <p id="total-time">Loading...</p>
         <ol class="ranking-list poppins-regular" id="domain-list">
-          <li class="ranking-row">
-            <span class="rank-number">1</span>
-            <div class="activity-site">
-              <img src="/assets/cerraweb-icon.png" alt="" class="site-icon" />
-              <span class="site-name">google.com</span>
-            </div>
-            <span class="site-duration">16 hours</span>
-          </li>
 
-          <li class="ranking-row">
-            <span class="rank-number">2</span>
-            <div class="activity-site">
-              <div class="site-icon placeholder-icon">
-                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
-              </div>
-              <span class="site-name">youtube.com</span>
-            </div>
-            <span class="site-duration">12 hours</span>
-          </li>
-
-          <li class="ranking-row">
-            <span class="rank-number">3</span>
-            <div class="activity-site">
-              <div class="site-icon placeholder-icon">
-                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
-              </div>
-              <span class="site-name">facebook.com</span>
-            </div>
-            <span class="site-duration">10 hours</span>
-          </li>
-
-          <li class="ranking-row">
-            <span class="rank-number">4</span>
-            <div class="activity-site">
-              <div class="site-icon placeholder-icon">
-                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
-              </div>
-              <span class="site-name">instagram.com</span>
-            </div>
-            <span class="site-duration">4 hours</span>
-          </li>
-
-          <li class="ranking-row">
-            <span class="rank-number">5</span>
-            <div class="activity-site">
-              <div class="site-icon placeholder-icon">
-                <img src="../assets/img-placeholder.svg" alt="empty-icon" />
-              </div>
-              <span class="site-name">reddit.com</span>
-            </div>
-            <span class="site-duration">2 hours</span>
-          </li>
         </ol>
       </section>
     </div>

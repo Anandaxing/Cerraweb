@@ -67,7 +67,7 @@ async function loadData() {
       const hostname = rule.condition.regexFilter
         .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
         .replace(/\(\[\/\?#\]\|\$\)$/, "")
-        .replace("\\", "");
+        .replaceAll("\\", "");
       const webURL = `https://${hostname}/*`;
       const redirectURL = rule.action.redirect?.url ?? null;
       const generatedHTML = createBlockedListHTML(

@@ -41,8 +41,6 @@ async function loadURL(rules = null) {
     mainListContainer.prepend(listHTML);
     reloadCount();
   });
-  const parentComponent = await renderMostUsedDomains();
-  activityContainer.prepend(parentComponent);
 }
 
 function getNgrams(text, n = 3) {
@@ -156,6 +154,16 @@ document.getElementById("viewActivityBtn").addEventListener("click", () => {
   window.location.href = "activity.html";
 });
 
-loadURL();
+async function loadRecommendationActivities() {
+  const parentComponent = await renderMostUsedDomains();
+  activityContainer.prepend(parentComponent);
+}
+
+function init() {
+  loadRecommendationActivities();
+  loadURL();
+}
+
+init();
 
 //

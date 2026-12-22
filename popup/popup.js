@@ -1,4 +1,4 @@
-import { renderMostUsedDomains } from "../scripts/utils.js";
+import { getFaviconUrl, renderMostUsedDomains } from "../scripts/utils.js";
 
 const recommendationList = await fetch("/components/recommendation.html");
 const blockedList = await fetch("/components/blockedlist.html");
@@ -15,7 +15,14 @@ recommendationListTemplate.innerHTML = recommendationListHTML;
 
 function createBlockedListHTML(webDomain, webURL, redirectURL) {
   const generateHTML = document.createElement("blocked-card");
+  const webIcon = getFaviconUrl(webDomain);
   generateHTML.innerHTML = `
+      ${
+      webIcon ? `
+      <span slot="web-icon">
+        <img src="${webIcon}" alt="domain-icon"> 
+      </span>` : ``
+      }
       <span slot="web-domain">${webDomain}</span>
       <span slot="domain-ranges">${webURL}</span>
       <span slot="redirect-url">${redirectURL ?? "N/A"}</span>

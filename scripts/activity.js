@@ -113,7 +113,7 @@ function render() {
   if (entries.length === 0) {
     listEl.innerHTML = `
       <li>
-        <h1>No browsing activity recorded for this period</li>
+        <h2 align="center">No browsing activity recorded for this period</h2>
       </li>
     `;
     return;

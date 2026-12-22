@@ -11,6 +11,10 @@
   --hover-btn-light: #E2E6EA;
   --hover-btn-gray-light: #EEE;
   
+  --text-link: #0056d2;
+  --bg-btn-blue: #2750d1;
+  --bg-btn-blue-hover: #2565d4;
+
   --rounded-xl: 64px;
   --body-w: 640px;
   --text-xl: 64px;
@@ -93,6 +97,7 @@ nav .icon-container > h1 {
   border-radius: 32px;
   background: var(--card-light);
   color: var(--primary-text-light);
+  flex-shrink: 0;
 }
 
 .dashboard .metrics-container h1 {
@@ -108,23 +113,24 @@ nav .icon-container > h1 {
 }
 
 .dashboard .metrics-container button.block-button {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+  align-self: flex-start;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
   outline: none;
   border: none;
-  border-radius: 128px;
-  height: 32px;
-  width: 140px;
-  background: var(--secondary-button-light);
-  color: var(--button-text-light);
+  border-radius: 999px;
+  padding: 16px 22px;
+  background-color: var(--bg-btn-blue);
+  color: #fff;
+  white-space: nowrap;
   cursor: pointer;
-  gap: 8px;
+  transition: background-color 0.15s ease;
 }
 
-.dashboard .metrics-container button.block-button:active {
-  background: var(--secondary-button-active);
+.dashboard .metrics-container button.block-button:hover {
+  background-color: var(--bg-btn-blue-hover);
 }
 
 .dashboard .metrics-container button.block-button img {
@@ -133,7 +139,8 @@ nav .icon-container > h1 {
 }
 
 .dashboard .metrics-container button.block-button p {
-  font-size: 12px;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 /* List recommendation container */
@@ -142,26 +149,30 @@ nav .icon-container > h1 {
   width: 100%;
   display: flex;
   flex-direction: column;
-  border-radius: 32px; 
+  border-radius: 28px;
   overflow: hidden;
-  gap: 2px;
+  gap: 3px;
+  background: var(--card-light);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
 }
 
 /* The button */
 .dashboard .recommendation-container button {
   margin: 0;
   padding: 16px 0;
-  max-height: 48px;
+  max-height: 64px;
   background: var(--card-light);
-  color: var(--primary-button-light);
-  font-size: 14px;
+  color: var(--text-link);
+  font-size: 16px;
+  font-weight: 500;
   border: none;
   outline: none;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .dashboard .recommendation-container button:hover {
-  background: var(--hover-btn-gray-light);
+  background: #e4e4e4;
 }
 
 /* Recommendation list container */
@@ -169,11 +180,61 @@ nav .icon-container > h1 {
   background: var(--card-light);
 }
 
-.recommendation-list img {
-  width: 42px;
-  height: auto;
-  border-radius: 16px;
-  background: var(--blank-icon-light);
+/* Activity list, same as the dashboard activity card */
+.dashboard .activity-list {
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.activity-list .activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.activity-list .activity-site {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.activity-list .site-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.activity-list .site-icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.activity-list .placeholder-icon {
+  background-color: var(--blank-icon-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-list .site-name {
+  font-size: 19px;
+  font-weight: 600;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-list .site-duration {
+  font-size: 15px;
+  color: var(--secondary-text-light);
+  white-space: nowrap;
 }
 
 .blocked-list {

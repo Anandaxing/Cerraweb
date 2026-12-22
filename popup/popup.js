@@ -10,6 +10,7 @@ const counter = document.getElementById("counter");
 const mainTag = document.getElementById("blocked-tag");
 const recommendationListTemplate = document.createElement("template");
 const blockedListTemplate = document.createElement("template");
+const viewMoreBtn = document.getElementById("view-more-btn");
 blockedListTemplate.innerHTML = blockedListHTML;
 recommendationListTemplate.innerHTML = recommendationListHTML;
 
@@ -61,7 +62,11 @@ class BlockedCard extends HTMLElement {
 customElements.define("recommendation-card", RecommendationCard);
 customElements.define("blocked-card", BlockedCard);
 
-const viewMoreBtn = document.getElementById("view-more-btn");
+// Open the activity page from the activity card footer
+document.getElementById("viewActivityBtn").addEventListener("click", () => {
+  chrome.tabs.create({ url: "../pages/activity.html" });
+});
+
 viewMoreBtn.addEventListener("click", function () {
   chrome.tabs.create({ url: "../pages/dashboard.html" });
 });
@@ -94,7 +99,7 @@ async function loadData() {
 }
 
 async function loadRecommendation() {
-  const parentComponent = await renderMostUsedDomains("recommendation-list");
+  const parentComponent = await renderMostUsedDomains();
   activityContainer.prepend(parentComponent);
 }
 

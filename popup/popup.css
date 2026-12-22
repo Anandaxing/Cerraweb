@@ -121,7 +121,7 @@ nav .icon-container > h1 {
   outline: none;
   border: none;
   border-radius: 999px;
-  padding: 16px 22px;
+  padding: 12px 20px;
   background-color: var(--bg-btn-blue);
   color: #fff;
   white-space: nowrap;
@@ -152,13 +152,11 @@ nav .icon-container > h1 {
   border-radius: 28px;
   overflow: hidden;
   gap: 3px;
-  background: var(--card-light);
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
 }
 
 /* The button */
 .dashboard .recommendation-container button {
-  margin: 0;
   padding: 16px 0;
   max-height: 64px;
   background: var(--card-light);

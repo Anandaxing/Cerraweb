@@ -144,3 +144,9 @@ modalBlockedUrl.addEventListener("input", () => {
 blockModal.addEventListener("click", (e) => {
   if (e.target === blockModal) closeModal();
 });
+
+// Open the add-site modal when coming from the popup add button
+if (new URLSearchParams(location.search).has("add")) {
+  history.replaceState(null, "", location.pathname);
+  openModal();
+}

@@ -67,6 +67,11 @@ document.getElementById("viewActivityBtn").addEventListener("click", () => {
   chrome.tabs.create({ url: "../pages/activity.html" });
 });
 
+// Open the dashboard and show the add-site modal right away
+document.querySelector(".block-button").addEventListener("click", () => {
+  chrome.tabs.create({ url: "../pages/dashboard.html?add=1" });
+});
+
 viewMoreBtn.addEventListener("click", function () {
   chrome.tabs.create({ url: "../pages/dashboard.html" });
 });

@@ -50,13 +50,13 @@ function generateMostUsedDomain(icon, domain, duration) {
   return componentHTML;
 }
 
-export async function renderMostUsedDomains() {
+export async function renderMostUsedDomains(className = "activity-list") {
   const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
   const totals = aggregateUsage(usageByDate, "today");
   const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
   const segments = entries.slice(0, 3).map(([domain, ms]) => ({ domain, ms }));
   const parent = document.createElement("div");
-  parent.classList.add("activity-list");
+  parent.classList.add(className);
 
   segments.forEach((seg) => {
     const childComponent = generateMostUsedDomain(getFaviconUrl(seg.domain), seg.domain, seg.ms);

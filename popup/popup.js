@@ -1,8 +1,11 @@
+import { renderMostUsedDomains } from "../scripts/utils.js";
+
 const recommendationList = await fetch("/components/recommendation.html");
 const blockedList = await fetch("/components/blockedlist.html");
 const recommendationListHTML = await recommendationList.text();
 const blockedListHTML = await blockedList.text();
 
+const activityContainer = document.getElementById("recommendation-tag");
 const counter = document.getElementById("counter");
 const mainTag = document.getElementById("blocked-tag");
 const recommendationListTemplate = document.createElement("template");
@@ -83,4 +86,14 @@ async function loadData() {
   mainTag.innerHTML = createNotFoundComponent();
 }
 
-loadData();
+async function loadRecommendation() {
+  const parentComponent = await renderMostUsedDomains("recommendation-list");
+  activityContainer.prepend(parentComponent);
+}
+
+function init() {
+  loadRecommendation();
+  loadData();
+}
+
+init();

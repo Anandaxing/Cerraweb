@@ -151,7 +151,7 @@ nav .icon-container > h1 {
 .dashboard .recommendation-container button {
   margin: 0;
   padding: 16px 0;
-  height: 100%;
+  max-height: 48px;
   background: var(--card-light);
   color: var(--primary-button-light);
   font-size: 14px;

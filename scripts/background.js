@@ -47,7 +47,6 @@ async function startSession(domain) {
   await chrome.storage.session.set({
     activeSession: { domain, startTime: Date.now() }
   });
-  console.log(`[Cerraweb] tracking: ${domain}`);
 }
 
 // Runs when the user switch to another tab
@@ -66,7 +65,6 @@ chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
 // Runs when you switch away from chrome or focus a chrome view
 chrome.windows.onFocusChanged.addListener((windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE) {
-    console.log("[Cerraweb] Left Chrome - Pausing");
     flushSession();
   } else {
     syncActiveTab();
@@ -76,10 +74,8 @@ chrome.windows.onFocusChanged.addListener((windowId) => {
 // Runs when you go AFK, lock your screen, or come back
 chrome.idle.onStateChanged.addListener((state) => {
   if (state === "active") {
-    console.log("[Cerraweb] User active - resuming");
     syncActiveTab();
   } else {
-    console.log(`[Cerraweb] User ${state} - pausing`);
     flushSession();
   }
 });

@@ -167,6 +167,7 @@ body {
   flex-direction: column;
   gap: 18px;
   background: var(--bg-card);
+  height: 100%;
 }
 
 .activity-row {
@@ -218,6 +219,7 @@ body {
   text-align: center;
   cursor: pointer;
   transition: background-color 0.15s ease;
+  max-height: 64px;
 }
 
 .activity-footer:hover {

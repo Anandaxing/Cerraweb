@@ -1,9 +1,11 @@
 //
 import { reloadCount } from "./counter.js";
+import { renderMostUsedDomains } from "./utils.js";
 
 const mainListContainer = document.getElementById("main-list-container");
 const searchInput = document.getElementById("searchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
+const activityContainer = document.getElementById("activityContainer");
 
 export function createListComponent(rule) {
   const listHTML = document.createElement("li");
@@ -39,6 +41,8 @@ async function loadURL(rules = null) {
     mainListContainer.prepend(listHTML);
     reloadCount();
   });
+  const parentComponent = await renderMostUsedDomains();
+  activityContainer.prepend(parentComponent);
 }
 
 function getNgrams(text, n = 3) {

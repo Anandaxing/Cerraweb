@@ -1,8 +1,11 @@
+import { getFaviconUrl, renderMostUsedDomains } from "../scripts/utils.js";
+
 const recommendationList = await fetch("/components/recommendation.html");
 const blockedList = await fetch("/components/blockedlist.html");
 const recommendationListHTML = await recommendationList.text();
 const blockedListHTML = await blockedList.text();
 
+const activityContainer = document.getElementById("recommendation-tag");
 const counter = document.getElementById("counter");
 const mainTag = document.getElementById("blocked-tag");
 const recommendationListTemplate = document.createElement("template");
@@ -12,7 +15,14 @@ recommendationListTemplate.innerHTML = recommendationListHTML;
 
 function createBlockedListHTML(webDomain, webURL, redirectURL) {
   const generateHTML = document.createElement("blocked-card");
+  const webIcon = getFaviconUrl(webDomain);
   generateHTML.innerHTML = `
+      ${
+      webIcon ? `
+      <span slot="web-icon">
+        <img src="${webIcon}" alt="domain-icon"> 
+      </span>` : ``
+      }
       <span slot="web-domain">${webDomain}</span>
       <span slot="domain-ranges">${webURL}</span>
       <span slot="redirect-url">${redirectURL ?? "N/A"}</span>
@@ -83,4 +93,14 @@ async function loadData() {
   mainTag.innerHTML = createNotFoundComponent();
 }
 
-loadData();
+async function loadRecommendation() {
+  const parentComponent = await renderMostUsedDomains("recommendation-list");
+  activityContainer.prepend(parentComponent);
+}
+
+function init() {
+  loadRecommendation();
+  loadData();
+}
+
+init();

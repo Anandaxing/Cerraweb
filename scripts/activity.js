@@ -1,4 +1,4 @@
-import { getTodayKey, getFaviconUrl } from "./utils.js";
+import { getFaviconUrl, aggregateUsage, formatDuration } from "./utils.js";
 
 const totalEl = document.getElementById("total-time");
 const listEl = document.getElementById("domain-list");
@@ -9,53 +9,6 @@ const RING_COLORS = ["#2750d1", "#6f95ea", "#b9cdf5", "#e6edfb"];
 const OTHER_LABEL = "Other sites";
 let cachedUsageByDate = {};
 let currentRange = "today";
-
-function formatDuration(ms) {
-  const totalSec = Math.floor(ms / 1000);
-  const hours = Math.floor(totalSec / 3600);
-  const minutes = Math.floor((totalSec % 3600) / 60);
-
-  if (hours > 0) return `${hours}hr ${minutes}m`;
-  if (minutes > 0) return `${minutes}m`;
-  return `1m`;
-}
-
-function getLast7DateKeys() {
-  const keys = [];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    keys.push(`${y}-${m}-${day}`);
-  }
-  return keys;
-}
-
-function aggregateUsage(usageByDate, range) {
-  const totals = {};
-  let dateKeys = [];
-
-  if (range === "today") {
-    dateKeys = [getTodayKey()];
-  } else if (range === "7d") {
-    dateKeys = getLast7DateKeys();
-  } else {
-    dateKeys = Object.keys(usageByDate);
-  }
-
-  for (const key of dateKeys) {
-    const dayData = usageByDate[key];
-    if (!dayData) continue;
-
-    for (const [domain, ms] of Object.entries(dayData)) {
-      totals[domain] = (totals[domain] ?? 0) + ms;
-    }
-  }
-
-  return totals;
-}
 
 // Ring diagram and legend: today's top 3 websites plus the rest
 function renderOverview() {
@@ -113,7 +66,7 @@ function render() {
   if (entries.length === 0) {
     listEl.innerHTML = `
       <li>
-        <h1>No browsing activity recorded for this period</li>
+        <h2 align="center">No browsing activity recorded for this period</h2>
       </li>
     `;
     return;

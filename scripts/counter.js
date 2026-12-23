@@ -8,3 +8,7 @@ export function reloadCount(number = 1) {
   }
   counter.innerText = 0;
 }
+
+export function getCurrentCount() {
+  return parseInt(counter.innerText);
+}

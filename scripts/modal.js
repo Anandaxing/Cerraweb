@@ -1,7 +1,7 @@
 // Delete confirmation
 import { saveURL, removeURL } from "./updatelist.js";
 import { createListComponent, loadURL } from "./dashboard.js";
-import { reloadCount } from "./counter.js";
+import { getCurrentCount, reloadCount } from "./counter.js";
 
 const confirmCancelBtn = document.getElementById("confirmCancelBtn");
 const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
@@ -35,6 +35,7 @@ confirmDeleteBtn.addEventListener("click", async () => {
   const result = await removeURL(parseInt(row.getAttribute("data-key")));
   if (result) {
     row.remove();
+    if (!getCurrentCount()) loadURL();
     return;
   }
   console.error("Error: error occured at deleting the URL");

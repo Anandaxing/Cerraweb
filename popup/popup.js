@@ -92,7 +92,7 @@ async function loadData() {
   mainTag.innerHTML = "";
 
   if (numberOfRules > 0) {
-    rules.map((rule) => {
+    rules.slice(0, 4).map((rule) => {
       const hostname = rule.condition.regexFilter
         .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
         .replace(/\(\[\/\?#\]\|\$\)$/, "")

@@ -176,6 +176,7 @@ nav .icon-container > h1 {
 /* Recommendation list container */
 .dashboard .recommendation-list {
   background: var(--card-light);
+  height: 100%;
 }
 
 /* Activity list, same as the dashboard activity card */
@@ -240,7 +241,7 @@ nav .icon-container > h1 {
   border-radius: 32px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .blocked-list > ul {
@@ -290,6 +291,23 @@ footer a {
 footer div {
   display: flex;
   gap: 16px;
+}
+
+
+.notFoundContainer {
+  background: var(--card-light);
+  padding: 24px 0;
+}
+
+.notFoundContainer div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.notFoundContainer > div > div {
+  margin: 0 0 6px 0;
 }
 
 .notFoundContainer h2 {

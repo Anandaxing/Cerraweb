@@ -1,6 +1,6 @@
 // Delete confirmation
 import { saveURL, removeURL } from "./updatelist.js";
-import { createListComponent } from "./dashboard.js";
+import { createListComponent, loadURL } from "./dashboard.js";
 import { reloadCount } from "./counter.js";
 
 const confirmCancelBtn = document.getElementById("confirmCancelBtn");
@@ -120,12 +120,13 @@ async function handleBlockSubmit() {
 
   const newRuleId = await saveURL(blocked, redirect);
   if (newRuleId) {
-    const rules = await chrome.declarativeNetRequest.getDynamicRules();
-    const rule = rules.find(rule => rule.id === newRuleId);
-    const listHTML = createListComponent(rule);
-    mainListContainer.prepend(listHTML);
+    // const rules = await chrome.declarativeNetRequest.getDynamicRules();
+    // const rule = rules.find(rule => rule.id === newRuleId);
+    // const listHTML = createListComponent(rule);
+    // mainListContainer.prepend(listHTML);
     reloadCount();
     closeModal();
+    loadURL();
   } else {
     console.error("Error: could not save URL");
   }

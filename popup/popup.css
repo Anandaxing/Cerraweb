@@ -317,5 +317,5 @@ footer div {
 
 .notFoundContainer p {
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--secondary-text-light);
 }

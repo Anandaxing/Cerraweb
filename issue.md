@@ -20,8 +20,8 @@ Scope: all files in the extension (`scripts/`, `popup/`, `pages/`, `styles/`, `c
 
 The same rule is written more than once. A change in one copy can be missed in the other.
 
-- **Rule to domain parsing.** The regex `.replace(/^\\^https\\?:\\/\\/\\(www\\\\\\\\?\\.\\)\\?/, "")` chain appears in `dashboard.js` (`createListComponent`), `dashboard.js` (`extractDomain`), and `popup.js` (`loadData`). Three copies.
-- **URL to domain cleaning.** The `.replace(/^https?:\\/\\//, "").replace(/^www\\./, "").split(/[/?#]/)[0]` chain appears in `updatelist.js` (`saveURL`) and `dashboard.js` (`searchURL`). `utils.js` (`extractDomain`) does the same job with the `URL` API. Two different methods for one task.
+- **Rule to domain parsing.** The regex `.replace(/^\\^https\\?:\\/\\/\\(www\\\\\\\\?\\.\\)\\?/, "")` chain appears in `dashboard.js` (`createListComponent`), `dashboard.js` (`extractDomain`), and `popup.js` (`loadData`). Three copies. V
+- **URL to domain cleaning.** The `.replace(/^https?:\\/\\//, "").replace(/^www\\./, "").split(/[/?#]/)[0]` chain appears in `updatelist.js` (`saveURL`) and `dashboard.js` (`searchURL`). `utils.js` (`extractDomain`) does the same job with the `URL` API. Two different methods for one task. V
 - **Empty state HTML.** "No blocked sites yet!" with the same SVG is in `dashboard.js` (`renderEmptyList`) and `popup.js` (`createNotFoundComponent`). "No Result Found!" is a third copy in `dashboard.js` (`performSearchInput`).
 - **Empty state CSS.** `.notFoundContainer` styles are copied in both `styles/dashboard.css` and `popup/popup.css`.
 - **Top 3 usage pipeline.** `entries -> sort -> slice(0, 3)` is in `activity.js` (`renderOverview`) and in `utils.js` (`renderMostUsedDomains`).

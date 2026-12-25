@@ -14,7 +14,7 @@
 }
 
 
-.back-link {
+.back-link.poppins-regular {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -23,13 +23,13 @@
   border: 2px solid var(--text-link);
   border-radius: 999px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-link);
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
 
-.back-link:hover {
+.back-link.poppins-regular:hover {
   background-color: rgba(0, 86, 210, 0.06);
   text-decoration: none;
 }

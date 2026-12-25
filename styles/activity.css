@@ -8,6 +8,18 @@
 
 /* Activity page: overall ring diagram and website ranking */
 
+#reloadBtn svg {
+  width: 32px;
+  height: 32px;
+}
+
+#reloadBtn {
+  background: transparent;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 8px;
+}
+
 .back-link {
   font-size: 15px;
   font-weight: 500;

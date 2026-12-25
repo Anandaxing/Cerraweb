@@ -1,4 +1,4 @@
-import { getFaviconUrl, renderMostUsedDomains } from "../scripts/utils.js";
+import { getFaviconUrl, renderMostUsedDomains, removeDomainRegex } from "../scripts/utils.js";
 
 const recommendationList = await fetch("/components/recommendation.html");
 const blockedList = await fetch("/components/blockedlist.html");
@@ -93,10 +93,7 @@ async function loadData() {
 
   if (numberOfRules > 0) {
     rules.slice(0, 4).map((rule) => {
-      const hostname = rule.condition.regexFilter
-        .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-        .replace(/\(\[\/\?#\]\|\$\)$/, "")
-        .replaceAll("\\", "");
+      const hostname = removeDomainRegex(rule.condition.regexFilter);
       const webURL = `https://${hostname}/*`;
       const redirectURL = rule.action.redirect?.url ?? null;
       const generatedHTML = createBlockedListHTML(

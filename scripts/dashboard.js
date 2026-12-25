@@ -1,6 +1,10 @@
 //
 import { reloadCount } from "./counter.js";
-import { renderMostUsedDomains } from "./utils.js";
+import {
+  renderMostUsedDomains,
+  removeDomainRegex,
+  simplifyDomain,
+} from "./utils.js";
 
 const mainListContainer = document.getElementById("main-list-container");
 const searchInput = document.getElementById("searchInput");
@@ -14,10 +18,7 @@ export function createListComponent(rule) {
   listHTML.innerHTML = `
       <div class="rule-fields">
         <div class="rule-field">
-          <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
-            .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-            .replace(/\(\[\/\?#\]\|\$\)$/, "")
-            .replaceAll("\\", "")}" />
+          <input id="input-url-${rule.id}" type="text" placeholder=" " value="${removeDomainRegex(rule.condition.regexFilter)}" />
           <label for="input-url-${rule.id}">Blocked *</label>
         </div>
         <div class="rule-field">
@@ -43,7 +44,7 @@ export async function loadURL(rules = null) {
     mainListContainer.append(list);
     return;
   }
-  
+
   rules.map((rule) => {
     let listHTML = createListComponent(rule);
     mainListContainer.prepend(listHTML);
@@ -77,41 +78,29 @@ function scoreMatch(query, targetURL, n = 3) {
 
 function extractDomain(rule, isRedirect) {
   if (isRedirect) {
-    return rule.action.redirect?.url
-      .trim()
-      .toLowerCase()
-      .replace(/^https?:\/\//, "")
-      .replace(/^www\./, "")
-      .split(/[/?#]/)[0];
+    return simplifyDomain(rule.action.redirect?.url ?? "");
   }
-  return rule.condition.regexFilter
-    .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-    .replace(/\(\[\/\?#\]\|\$\)$/, "")
-    .replace("\\", "");
+  return removeDomainRegex(rule.condition.regexFilter);
 }
 
 async function searchURL(url, threshold = 0.4) {
-  const cleanedURL = url
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/^www\./, "")
-    .split(/[/?#]/)[0];
+  const cleanedURL = simplifyDomain(url);
 
   const rules = await chrome.declarativeNetRequest.getDynamicRules();
 
-  return rules.map((rule) => {
-    const domain = extractDomain(rule);
-    const redirect = extractDomain(rule, true);
-    const score = Math.max(
-      scoreMatch(cleanedURL, domain),
-      scoreMatch(cleanedURL, redirect ?? "")
-    );
-    return { rule, score };
-  })
-    .filter(item => item.score >= threshold)
+  return rules
+    .map((rule) => {
+      const domain = extractDomain(rule);
+      const redirect = extractDomain(rule, true);
+      const score = Math.max(
+        scoreMatch(cleanedURL, domain),
+        scoreMatch(cleanedURL, redirect ?? ""),
+      );
+      return { rule, score };
+    })
+    .filter((item) => item.score >= threshold)
     .sort((a, b) => b.score - a.score)
-    .map(item => item.rule);
+    .map((item) => item.rule);
 }
 
 async function performSearchInput(inputValue) {
@@ -172,7 +161,7 @@ let timeout;
 searchInput.addEventListener("input", (e) => {
   clearTimeout(timeout);
   timeout = setTimeout(async () => {
-    await performSearchInput(e.target.value)
+    await performSearchInput(e.target.value);
   }, 500);
 });
 

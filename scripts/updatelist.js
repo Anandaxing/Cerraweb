@@ -1,13 +1,9 @@
 import { reloadCount } from "./counter.js";
+import { simplifyDomain } from "./utils.js";
 
 export async function saveURL(blockedURL, redirectURL = "", id = null) {
   // Clean the domain
-  const cleanDomain = blockedURL
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/^www\./, "")
-    .split(/[/?#]/)[0];
+  const cleanDomain = simplifyDomain(blockedURL);
 
   if (!cleanDomain) return null;
 

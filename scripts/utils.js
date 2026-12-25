@@ -59,10 +59,14 @@ export async function renderMostUsedDomains(className = "activity-list") {
   parent.classList.add(className);
 
   segments.forEach((seg) => {
-    const childComponent = generateMostUsedDomain(getFaviconUrl(seg.domain), seg.domain, seg.ms);
+    const childComponent = generateMostUsedDomain(
+      getFaviconUrl(seg.domain),
+      seg.domain,
+      seg.ms,
+    );
     parent.append(childComponent);
   });
-  
+
   return parent;
 }
 
@@ -101,4 +105,20 @@ export function aggregateUsage(usageByDate, range) {
   }
 
   return totals;
+}
+
+export function simplifyDomain(url) {
+  return url
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .split(/[/?#]/)[0];
+}
+
+export function removeDomainRegex(domain) {
+  return domain
+    .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
+    .replace(/\(\[\/\?#\]\|\$\)$/, "")
+    .replaceAll("\\", "");
 }

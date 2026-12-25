@@ -13,12 +13,6 @@
   height: 32px;
 }
 
-#reloadBtn {
-  background: transparent;
-  color: var(--text-primary);
-  margin: 0;
-  padding: 8px;
-}
 
 .back-link {
   font-size: 15px;

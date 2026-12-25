@@ -1,0 +1,100 @@
+/* Shared styles for all pages. Load this file before page styles. */
+
+:root {
+  --bg-card: #ffffff;
+  --bg-btn-blue: #2750d1;
+  --bg-btn-blue-hover: #2565d4;
+  --text-primary: #333;
+  --text-muted: #7a7a7a;
+  --text-link: #0056d2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Top 3 website activity list (dashboard, activity page, popup) */
+.activity-list {
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.activity-site {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.site-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.site-icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.placeholder-icon {
+  background-color: #dcdcdc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-name {
+  font-size: 19px;
+  font-weight: 600;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-duration {
+  font-size: 15px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Empty state */
+.notFoundContainer {
+  background: var(--bg-card);
+  padding: 24px 0;
+}
+
+.notFoundContainer div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.notFoundContainer > div > div {
+  margin: 0 0 6px 0;
+}
+
+.notFoundContainer h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.notFoundContainer p {
+  font-size: 14px;
+  color: var(--text-muted);
+}

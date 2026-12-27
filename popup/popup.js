@@ -31,10 +31,13 @@ function createBlockedListHTML(webDomain, webURL, redirectURL) {
       </span>`
           : ``
       }
-      <span slot="web-domain">${webDomain}</span>
-      <span slot="domain-ranges">${webURL}</span>
-      <span slot="redirect-url">${redirectURL ?? "N/A"}</span>
+      <span slot="web-domain"></span>
+      <span slot="domain-ranges"></span>
+      <span slot="redirect-url"></span>
   `;
+  generateHTML.querySelector('[slot="web-domain"]').textContent = webDomain;
+  generateHTML.querySelector('[slot="domain-ranges"]').textContent = webURL;
+  generateHTML.querySelector('[slot="redirect-url"]').textContent = redirectURL ?? "N/A";
   return generateHTML;
 }
 

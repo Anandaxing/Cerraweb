@@ -19,11 +19,11 @@ export function createListComponent(rule) {
   listHTML.innerHTML = `
       <div class="rule-fields">
         <div class="rule-field">
-          <input id="input-url-${rule.id}" type="text" placeholder=" " value="${removeDomainRegex(rule.condition.regexFilter)}" />
+          <input id="input-url-${rule.id}" type="text" placeholder=" " />
           <label for="input-url-${rule.id}">Blocked *</label>
         </div>
         <div class="rule-field">
-          <input id="redirect-url-${rule.id}" type="text" placeholder=" " value="${rule.action?.redirect?.url ?? ""}" />
+          <input id="redirect-url-${rule.id}" type="text" placeholder=" "/>
           <label for="redirect-url-${rule.id}">Redirect</label>
         </div>
       </div>
@@ -32,6 +32,8 @@ export function createListComponent(rule) {
         <button class="save-btn poppins-semibold" disabled>Save</button>
       </div>
     `;
+  listHTML.querySelector(`#input-url-${rule.id}`).value = removeDomainRegex(rule.condition.regexFilter);
+  listHTML.querySelector(`#redirect-url-${rule.id}`).value = rule.action?.redirect?.url ?? "";
   return listHTML;
 }
 

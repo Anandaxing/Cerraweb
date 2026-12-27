@@ -1,4 +1,4 @@
-import { getFaviconUrl, aggregateUsage, formatDuration } from "./utils.js";
+import { getFaviconUrl, aggregateUsage, formatDuration, generateSlicing } from "./utils.js";
 
 const totalEl = document.getElementById("total-time");
 const listEl = document.getElementById("domain-list");
@@ -14,7 +14,7 @@ let currentRange = "today";
 function renderOverview() {
   const totals = aggregateUsage(cachedUsageByDate, "today");
   const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const segments = entries.slice(0, 3).map(([domain, ms]) => ({ domain, ms }));
+  const segments = generateSlicing(entries);
   const otherMs = entries.slice(3).reduce((sum, [, ms]) => sum + ms, 0);
   const totalMs = entries.reduce((sum, [, ms]) => sum + ms, 0);
 

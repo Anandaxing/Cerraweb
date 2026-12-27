@@ -50,11 +50,15 @@ function generateMostUsedDomain(icon, domain, duration) {
   return componentHTML;
 }
 
+export function generateSlicing(entries, start = 0, end = 3) {
+  return entries.slice(start, end).map(([domain, ms]) => ({ domain, ms }));
+}
+
 export async function renderMostUsedDomains(className = "activity-list") {
   const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
   const totals = aggregateUsage(usageByDate, "today");
   const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const segments = entries.slice(0, 3).map(([domain, ms]) => ({ domain, ms }));
+  const segments = generateSlicing(entries);
   const parent = document.createElement("div");
   parent.classList.add(className);
 

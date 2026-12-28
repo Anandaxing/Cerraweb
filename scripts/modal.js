@@ -77,6 +77,7 @@ document.body.addEventListener('click', async function (e) {
 
     if (result) {
       saveButton.disabled = true;
+      reloadCount();
       return;
     }
     console.error("Error: error occured at saving URL");
@@ -85,6 +86,7 @@ document.body.addEventListener('click', async function (e) {
 
   if (deleteButton) {
     openConfirm(deleteButton.closest(".list-tag"));
+    reloadCount(-1);
     return;
   }
 });

@@ -1,4 +1,3 @@
-import { reloadCount } from "./counter.js";
 import { simplifyDomain } from "./utils.js";
 
 export async function saveURL(blockedURL, redirectURL = "", id = null) {
@@ -46,6 +45,5 @@ export async function removeURL(id) {
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: [id],
   });
-  reloadCount(-1);
   return true;
 }

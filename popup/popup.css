@@ -10,22 +10,12 @@
   --secondary-text-light: #888888;
   --hover-btn-light: #E2E6EA;
   --hover-btn-gray-light: #EEE;
-  
-  --text-link: #0056d2;
-  --bg-btn-blue: #2750d1;
-  --bg-btn-blue-hover: #2565d4;
 
   --rounded-xl: 64px;
   --body-w: 640px;
   --text-xl: 64px;
   --primary-font: 16px;
   --secondary-font: 12px;
-}
-
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
 }
 
 body {
@@ -179,61 +169,9 @@ nav .icon-container > h1 {
   height: 100%;
 }
 
-/* Activity list, same as the dashboard activity card */
-.dashboard .activity-list {
-  padding: 20px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.activity-list .activity-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.activity-list .activity-site {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-width: 0;
-}
-
-.activity-list .site-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.activity-list .site-icon img {
-  max-width: 100%;
-  max-height: 100%;
-}
-
-.activity-list .placeholder-icon {
-  background-color: var(--blank-icon-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.activity-list .site-name {
-  font-size: 19px;
-  font-weight: 600;
-  color: #000000;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
+/* Popup palette for the shared activity list */
 .activity-list .site-duration {
-  font-size: 15px;
   color: var(--secondary-text-light);
-  white-space: nowrap;
 }
 
 .blocked-list {
@@ -293,29 +231,7 @@ footer div {
   gap: 16px;
 }
 
-
-.notFoundContainer {
-  background: var(--card-light);
-  padding: 24px 0;
-}
-
-.notFoundContainer div {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.notFoundContainer > div > div {
-  margin: 0 0 6px 0;
-}
-
-.notFoundContainer h2 {
-  font-size: 24px;
-  color: var(--text-primary);
-}
-
+/* Popup palette for the shared empty state */
 .notFoundContainer p {
-  font-size: 14px;
   color: var(--secondary-text-light);
 }

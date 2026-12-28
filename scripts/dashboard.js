@@ -1,6 +1,11 @@
 //
 import { reloadCount } from "./counter.js";
-import { renderMostUsedDomains } from "./utils.js";
+import {
+  renderMostUsedDomains,
+  removeDomainRegex,
+  simplifyDomain,
+  renderEmptyList
+} from "./utils.js";
 
 const mainListContainer = document.getElementById("main-list-container");
 const searchInput = document.getElementById("searchInput");
@@ -14,14 +19,11 @@ export function createListComponent(rule) {
   listHTML.innerHTML = `
       <div class="rule-fields">
         <div class="rule-field">
-          <input id="input-url-${rule.id}" type="text" placeholder=" " value="${rule.condition.regexFilter
-            .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-            .replace(/\(\[\/\?#\]\|\$\)$/, "")
-            .replaceAll("\\", "")}" />
+          <input id="input-url-${rule.id}" type="text" placeholder=" " />
           <label for="input-url-${rule.id}">Blocked *</label>
         </div>
         <div class="rule-field">
-          <input id="redirect-url-${rule.id}" type="text" placeholder=" " value="${rule.action?.redirect?.url ?? ""}" />
+          <input id="redirect-url-${rule.id}" type="text" placeholder=" "/>
           <label for="redirect-url-${rule.id}">Redirect</label>
         </div>
       </div>
@@ -30,6 +32,8 @@ export function createListComponent(rule) {
         <button class="save-btn poppins-semibold" disabled>Save</button>
       </div>
     `;
+  listHTML.querySelector(`#input-url-${rule.id}`).value = removeDomainRegex(rule.condition.regexFilter);
+  listHTML.querySelector(`#redirect-url-${rule.id}`).value = rule.action?.redirect?.url ?? "";
   return listHTML;
 }
 
@@ -43,7 +47,7 @@ export async function loadURL(rules = null) {
     mainListContainer.append(list);
     return;
   }
-  
+
   rules.map((rule) => {
     let listHTML = createListComponent(rule);
     mainListContainer.prepend(listHTML);
@@ -77,41 +81,29 @@ function scoreMatch(query, targetURL, n = 3) {
 
 function extractDomain(rule, isRedirect) {
   if (isRedirect) {
-    return rule.action.redirect?.url
-      .trim()
-      .toLowerCase()
-      .replace(/^https?:\/\//, "")
-      .replace(/^www\./, "")
-      .split(/[/?#]/)[0];
+    return simplifyDomain(rule.action.redirect?.url ?? "");
   }
-  return rule.condition.regexFilter
-    .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-    .replace(/\(\[\/\?#\]\|\$\)$/, "")
-    .replace("\\", "");
+  return removeDomainRegex(rule.condition.regexFilter);
 }
 
 async function searchURL(url, threshold = 0.4) {
-  const cleanedURL = url
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/^www\./, "")
-    .split(/[/?#]/)[0];
+  const cleanedURL = simplifyDomain(url);
 
   const rules = await chrome.declarativeNetRequest.getDynamicRules();
 
-  return rules.map((rule) => {
-    const domain = extractDomain(rule);
-    const redirect = extractDomain(rule, true);
-    const score = Math.max(
-      scoreMatch(cleanedURL, domain),
-      scoreMatch(cleanedURL, redirect ?? "")
-    );
-    return { rule, score };
-  })
-    .filter(item => item.score >= threshold)
+  return rules
+    .map((rule) => {
+      const domain = extractDomain(rule);
+      const redirect = extractDomain(rule, true);
+      const score = Math.max(
+        scoreMatch(cleanedURL, domain),
+        scoreMatch(cleanedURL, redirect ?? ""),
+      );
+      return { rule, score };
+    })
+    .filter((item) => item.score >= threshold)
     .sort((a, b) => b.score - a.score)
-    .map(item => item.rule);
+    .map((item) => item.rule);
 }
 
 async function performSearchInput(inputValue) {
@@ -139,24 +131,6 @@ async function performSearchInput(inputValue) {
   loadURL(results);
 }
 
-function renderEmptyList() {
-  const list = document.createElement("li");
-  list.classList.add("notFoundContainer");
-  list.innerHTML = `
-      <div>
-        <div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-lock preview-icon"><path d="M20 9.807V6a1 1 0 0 0-1-1c-2 0-4.49-1.19-6.24-2.72a1.17 1.17 0 0 0-1.52 0C9.5 3.8 7 5 5 5a1 1 0 0 0-1 1v7c0 3.88 2.107 6.254 5 7.796"/><path d="M19 17v-2a2 2 0 0 0-4 0v2"/><rect x="13" y="17" width="8" height="5" rx="1"/></svg>
-        </div>
-        <h2>
-          No blocked sites yet!
-        </h2>
-        <p>
-          Add a distracting website to start staying focused.
-        </p>
-      </div>`;
-  return list;
-}
-
 export function clearMainListContainer() {
   mainListContainer.innerHTML = "";
 }
@@ -172,7 +146,7 @@ let timeout;
 searchInput.addEventListener("input", (e) => {
   clearTimeout(timeout);
   timeout = setTimeout(async () => {
-    await performSearchInput(e.target.value)
+    await performSearchInput(e.target.value);
   }, 500);
 });
 

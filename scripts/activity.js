@@ -1,4 +1,4 @@
-import { getFaviconUrl, aggregateUsage, formatDuration } from "./utils.js";
+import { getFaviconUrl, aggregateUsage, formatDuration, generateSlicing } from "./utils.js";
 
 const totalEl = document.getElementById("total-time");
 const listEl = document.getElementById("domain-list");
@@ -14,7 +14,7 @@ let currentRange = "today";
 function renderOverview() {
   const totals = aggregateUsage(cachedUsageByDate, "today");
   const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const segments = entries.slice(0, 3).map(([domain, ms]) => ({ domain, ms }));
+  const segments = generateSlicing(entries);
   const otherMs = entries.slice(3).reduce((sum, [, ms]) => sum + ms, 0);
   const totalMs = entries.reduce((sum, [, ms]) => sum + ms, 0);
 
@@ -83,11 +83,12 @@ function render() {
           <img src="${getFaviconUrl(domain) ?? "/assets/img-placeholder.svg"}" alt="site-icon" class="site-icon" />
           <span class="site-name">${domain}</span>
         </div>
-        <span class="site-duration">${formatDuration(ms)}</span>
+        <span class="site-duration"></span>
           <div class="bar-track">
             <div class="bar-fill" style="width: ${widthPct}%"></div>
           </div>
         `;
+    li.querySelector(".site-duration").textContent = formatDuration(ms);
     listEl.appendChild(li);
   }
 }
@@ -99,8 +100,13 @@ async function init() {
     // Ignore if no active session is running
   }
 
-  const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
-  cachedUsageByDate = usageByDate;  
+  try {
+    const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
+    cachedUsageByDate = usageByDate;
+  } catch (err) {
+    console.error("Failed to load usage data:", err);
+    cachedUsageByDate = {};
+  }
   renderOverview();
   render();
 }

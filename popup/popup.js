@@ -1,9 +1,9 @@
-import { getFaviconUrl, renderMostUsedDomains } from "../scripts/utils.js";
-
-const recommendationList = await fetch("/components/recommendation.html");
-const blockedList = await fetch("/components/blockedlist.html");
-const recommendationListHTML = await recommendationList.text();
-const blockedListHTML = await blockedList.text();
+import {
+  getFaviconUrl,
+  renderMostUsedDomains,
+  removeDomainRegex,
+  renderEmptyList
+} from "../scripts/utils.js";
 
 const activityContainer = document.getElementById("recommendation-tag");
 const counter = document.getElementById("counter");
@@ -11,42 +11,40 @@ const mainTag = document.getElementById("blocked-tag");
 const recommendationListTemplate = document.createElement("template");
 const blockedListTemplate = document.createElement("template");
 const viewMoreBtn = document.getElementById("view-more-btn");
-blockedListTemplate.innerHTML = blockedListHTML;
-recommendationListTemplate.innerHTML = recommendationListHTML;
+
+async function loadTemplateInto(template, path) {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    template.innerHTML = await response.text();
+    return true;
+  } catch (err) {
+    console.error(`Failed to load template "${path}":`, err);
+    return false;
+  }
+}
 
 function createBlockedListHTML(webDomain, webURL, redirectURL) {
   const generateHTML = document.createElement("blocked-card");
   const webIcon = getFaviconUrl(webDomain);
   generateHTML.innerHTML = `
       ${
-      webIcon ? `
+        webIcon
+          ? `
       <span slot="web-icon">
-        <img src="${webIcon}" alt="domain-icon"> 
-      </span>` : ``
+        <img src="${webIcon}" alt="domain-icon">
+      </span>`
+          : ``
       }
-      <span slot="web-domain">${webDomain}</span>
-      <span slot="domain-ranges">${webURL}</span>
-      <span slot="redirect-url">${redirectURL ?? "N/A"}</span>
+      <span slot="web-domain"></span>
+      <span slot="domain-ranges"></span>
+      <span slot="redirect-url"></span>
   `;
-  return generateHTML;
-}
-
-function createNotFoundComponent() {
-  const generateHTML = `
-    <li class="notFoundContainer">
-      <div>
-        <div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-lock preview-icon"><path d="M20 9.807V6a1 1 0 0 0-1-1c-2 0-4.49-1.19-6.24-2.72a1.17 1.17 0 0 0-1.52 0C9.5 3.8 7 5 5 5a1 1 0 0 0-1 1v7c0 3.88 2.107 6.254 5 7.796"/><path d="M19 17v-2a2 2 0 0 0-4 0v2"/><rect x="13" y="17" width="8" height="5" rx="1"/></svg>
-        </div>
-        <h2>
-          No blocked sites yet!
-        </h2>
-        <p>
-          Add a distracting website to start staying focused.
-        </p>
-      </div>
-    </li>
-  `;
+  generateHTML.querySelector('[slot="web-domain"]').textContent = webDomain;
+  generateHTML.querySelector('[slot="domain-ranges"]').textContent = webURL;
+  generateHTML.querySelector('[slot="redirect-url"]').textContent = redirectURL ?? "N/A";
   return generateHTML;
 }
 
@@ -85,18 +83,27 @@ viewMoreBtn.addEventListener("click", function () {
   chrome.tabs.create({ url: "../pages/dashboard.html" });
 });
 
-async function loadData() {
-  const rules = await chrome.declarativeNetRequest.getDynamicRules();
-  const numberOfRules = rules.length;
-  counter.innerText = numberOfRules;
-  mainTag.innerHTML = "";
+async function loadData(hasBlockedTemplate = true) {
+  try {
+    const rules = await chrome.declarativeNetRequest.getDynamicRules();
+    const numberOfRules = rules.length;
+    counter.innerText = numberOfRules;
+    mainTag.innerHTML = "";
 
-  if (numberOfRules > 0) {
-    rules.slice(0, 4).map((rule) => {
-      const hostname = rule.condition.regexFilter
-        .replace(/^\^https\?:\/\/\(www\\\\?\.\)\?/, "")
-        .replace(/\(\[\/\?#\]\|\$\)$/, "")
-        .replaceAll("\\", "");
+    if (numberOfRules === 0) {
+      mainTag.append(renderEmptyList());
+      return;
+    }
+
+    if (!hasBlockedTemplate) {
+      const li = document.createElement("li");
+      li.textContent = "Unable to display blocked sites.";
+      mainTag.append(li);
+      return;
+    }
+
+    rules.slice(0, 4).forEach((rule) => {
+      const hostname = removeDomainRegex(rule.condition.regexFilter);
       const webURL = `https://${hostname}/*`;
       const redirectURL = rule.action.redirect?.url ?? null;
       const generatedHTML = createBlockedListHTML(
@@ -106,20 +113,35 @@ async function loadData() {
       );
       mainTag.prepend(generatedHTML);
     });
-    return;
+  } catch (err) {
+    console.error("Failed to load blocked sites:", err);
+    counter.innerText = "0";
+    mainTag.innerHTML = "";
+    const li = document.createElement("li");
+    li.textContent = "Failed to load blocked sites.";
+    mainTag.append(li);
   }
-
-  mainTag.innerHTML = createNotFoundComponent();
 }
 
 async function loadRecommendation() {
-  const parentComponent = await renderMostUsedDomains();
-  activityContainer.prepend(parentComponent);
+  try {
+    const parentComponent = await renderMostUsedDomains();
+    activityContainer.prepend(parentComponent);
+  } catch (err) {
+    console.error("Failed to load most used domains:", err);
+  }
 }
 
-function init() {
-  loadRecommendation();
-  loadData();
+async function init() {
+  const [, hasBlockedTemplate] = await Promise.all([
+    loadTemplateInto(recommendationListTemplate, "/components/recommendation.html"),
+    loadTemplateInto(blockedListTemplate, "/components/blockedlist.html"),
+  ]);
+
+  await Promise.all([
+    loadRecommendation(),
+    loadData(hasBlockedTemplate),
+  ]);
 }
 
 init();

@@ -19,13 +19,15 @@ export function extractDomain(url) {
 }
 
 export function formatDuration(ms) {
+  if (!Number.isFinite(ms) || ms <= 0) return "0m";
+
   const totalSec = Math.floor(ms / 1000);
   const hours = Math.floor(totalSec / 3600);
   const minutes = Math.floor((totalSec % 3600) / 60);
 
   if (hours > 0) return `${hours}hr ${minutes}m`;
   if (minutes > 0) return `${minutes}m`;
-  return `1m`;
+  return "<1m";
 }
 
 export function getFaviconUrl(domain, size = 32) {
@@ -45,8 +47,9 @@ function generateMostUsedDomain(icon, domain, duration) {
       </div>
       <span class="site-name">${domain}</span>
     </div>
-    <span class="site-duration">${formatDuration(duration)}</span>
+    <span class="site-duration"></span>
   `;
+  componentHTML.querySelector(".site-duration").textContent = formatDuration(duration);
   return componentHTML;
 }
 

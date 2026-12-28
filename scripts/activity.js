@@ -83,11 +83,12 @@ function render() {
           <img src="${getFaviconUrl(domain) ?? "/assets/img-placeholder.svg"}" alt="site-icon" class="site-icon" />
           <span class="site-name">${domain}</span>
         </div>
-        <span class="site-duration">${formatDuration(ms)}</span>
+        <span class="site-duration"></span>
           <div class="bar-track">
             <div class="bar-fill" style="width: ${widthPct}%"></div>
           </div>
         `;
+    li.querySelector(".site-duration").textContent = formatDuration(ms);
     listEl.appendChild(li);
   }
 }

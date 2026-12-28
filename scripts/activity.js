@@ -99,8 +99,13 @@ async function init() {
     // Ignore if no active session is running
   }
 
-  const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
-  cachedUsageByDate = usageByDate;  
+  try {
+    const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
+    cachedUsageByDate = usageByDate;
+  } catch (err) {
+    console.error("Failed to load usage data:", err);
+    cachedUsageByDate = {};
+  }
   renderOverview();
   render();
 }

@@ -49,41 +49,51 @@ async function startSession(domain) {
   });
 }
 
+async function runSafely(label, fn) {
+  try {
+    await fn();
+  } catch (err) {
+    console.error(`[background] ${label} failed:`, err);
+  }
+}
+
 // Runs when the user switch to another tab
 chrome.tabs.onActivated.addListener(() => {
-  syncActiveTab();
+  runSafely("tabs.onActivated", syncActiveTab);
 });
 
 
 // Runs when the active tab navigates to a new URL
 chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
   if (tab.active && changeInfo.url) {
-    syncActiveTab();
+    runSafely("tabs.onUpdated", syncActiveTab);
   }
 });
 
 // Runs when you switch away from chrome or focus a chrome view
 chrome.windows.onFocusChanged.addListener((windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE) {
-    flushSession();
+    runSafely("windows.onFocusChanged", flushSession);
   } else {
-    syncActiveTab();
+    runSafely("windows.onFocusChanged", syncActiveTab);
   }
 });
 
 // Runs when you go AFK, lock your screen, or come back
 chrome.idle.onStateChanged.addListener((state) => {
   if (state === "active") {
-    syncActiveTab();
+    runSafely("idle.onStateChanged", syncActiveTab);
   } else {
-    flushSession();
+    runSafely("idle.onStateChanged", flushSession);
   }
 });
 
 function initTracker() {
-  chrome.idle.setDetectionInterval(IDLE_SECONDS);
-  chrome.alarms.create(ALARM_NAME, { periodInMinutes: 1 });
-  syncActiveTab();
+  runSafely("initTracker", async () => {
+    chrome.idle.setDetectionInterval(IDLE_SECONDS);
+    await chrome.alarms.create(ALARM_NAME, { periodInMinutes: 1 });
+    await syncActiveTab();
+  });
 }
 
 // Runs when the extension is installed/reloaded or when chrome starts 
@@ -93,14 +103,19 @@ chrome.runtime.onStartup.addListener(initTracker);
 // Runs every 1 minute to save ongoing single-tab sessions 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === ALARM_NAME) {
-    flushSession(true);
+    runSafely("alarms.onAlarm", () => flushSession(true));
   }
 });
 
 // Lets activity.html request an immediate save before reading usageByDate
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === "FLUSH_USAGE") {
-    flushSession(true).then(() => { sendResponse({ ok: true }) });
+    flushSession(true)
+      .then(() => sendResponse({ ok: true }))
+      .catch((err) => {
+        console.error("[background] FLUSH_USAGE failed:", err);
+        sendResponse({ ok: false, error: err?.message ?? String(err) });
+      });
     return true; // Keeps the message channel open for async sendResponse
   }
 });

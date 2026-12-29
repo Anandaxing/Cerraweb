@@ -5,7 +5,7 @@
 <h1 align="center">Cerraweb</h1>
 
 <p align="center">
-  A lightweight Chrome extension for blocking distracting websites features of redirecting and tracking daily browsing time — stored 100% locally in your browser.
+  A lightweight Chrome extension for blocking distracting websites features by redirecting and tracking daily browsing time — stored 100% locally in your browser.
 </p>
 
 <p align="center">

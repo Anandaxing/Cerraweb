@@ -5,7 +5,7 @@
 <h1 align="center">Cerraweb</h1>
 
 <p align="center">
-  A lightweight Chrome extension for blocking distracting websites with features redirecting and tracking daily browsing time — stored 100% locally in your browser.
+  A lightweight Chrome extension for blocking distracting websites with features of redirecting and tracking daily browsing time — stored 100% locally in your browser.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 ## Overview & Preview
 
-Managing distractions online shouldn't require accounts, cloud sync, or bloated extensions that ship your browsing history to a remote server. **Cerraweb** lets you block distracting domains, optionally redirect them to a more productive page, and see where your time goes across sites — all locally inside Chrome using native Manifest V3 APIs.
+Managing distractions online shouldn't require accounts, cloud sync, or bloated extensions that ship your browsing history to a remote server. **Cerraweb** lets you block distracting domains, optionally redirect them to a more productive page, and see where your time goes across sites and all data are locally stored inside Chrome using native Manifest V3 APIs.
 
 > **Preview:** Add screenshots or a short demo GIF of the **Popup**, **Dashboard**, and **Website Activity** pages here (for example: `docs/preview-dashboard.png`).
 

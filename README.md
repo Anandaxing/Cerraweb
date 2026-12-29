@@ -112,7 +112,7 @@ flowchart LR
 ```
 
 ### 🛡️ 1. Blocking & Redirect Engine (`scripts/updatelist.js`, `scripts/utils.js`)
-1. User input is normalized with `simplifyDomain()` — trimming whitespace, lowercasing, stripping `http://` / `https://` and leading `www.`, and dropping paths, query strings, and hashes.
+1. User input is normalized with `simplifyDomain()` by trimming whitespace, lowercasing, removing `http://` / `https://` and `www.`, and dropping paths, query strings, and hashes.
 2. A `declarativeNetRequest` dynamic rule is registered for `main_frame` navigations using:
    ```text
    ^https?://(www\.)?<escaped-domain>([/?#]|$)
@@ -133,7 +133,7 @@ Time tracking runs in an event-driven Manifest V3 service worker with synchronou
 
 ### 🎨 4. Shared UI & Styling (`styles/globals.css`)
 - `styles/globals.css` centralizes shared design layouts, activity list layout, and empty-state styling across the Popup, Dashboard, and Activity pages.
-- Popup card styles live in `components/blockedlist.html` and `components/recommendation.html` and mount inside Shadow DOM roots.
+- Popup card styles live in `components/blockedlist.html` and `components/recommendation.html` and assembled together using shadow DOM separated component.
 
 ---
 
@@ -141,7 +141,7 @@ Time tracking runs in an event-driven Manifest V3 service worker with synchronou
 ## 📦 Installation
 
 ### ✅ Prerequisites
-- Google Chrome (or another Chromium-based browser such as Edge, Brave, or Arc) supporting Manifest V3 extensions.
+- `Google Chrome` (or another Chromium-based browser such as `Edge`, `Brave`, or `Opera`) supporting Manifest V3 extensions.
 - No Node.js, npm, or build tools are required.
 
 ### 🔧 Load Unpacked
@@ -165,7 +165,7 @@ Click the Cerraweb icon in your toolbar to:
 - Check your current blocked site count.
 - See today's top 3 most-visited domains and durations (durations under 1 minute show as `<1m`).
 - Preview up to 4 recent block/redirect rules.
-- Click **Block more site** to open the Dashboard with the add-site modal ready.
+- Click **Block more site** to open the Dashboard with the add-site field input ready.
 - Click **View website activity details** or **View more** to open the full Activity or Dashboard pages.
 
 ### 🚫 Block or Redirect a Website
@@ -177,19 +177,13 @@ Click the Cerraweb icon in your toolbar to:
 ### ✏️ Search, Edit & Delete Rules
 - Type into the Dashboard search bar to filter by blocked domain or redirect URL; click the clear (`×`) button to reset.
 - Edit any rule's **Blocked** or **Redirect** input directly — **Save** becomes enabled once modified.
-- Click **Delete** on a row and confirm in the dialog to remove the rule.
+- Click **Delete** on a row and confirm in the dialog to remove the blocked domain.
 
 ### 📊 View Website Activity
 1. Open the Activity page from the popup or Dashboard.
-2. Review today's **Overall activity** ring chart and legend.
+2. Review today's **Overall activity** ring chart.
 3. Filter the **Website usage ranking** by **Today**, **Last 7 Days**, or **All Time**.
 4. Click the reload icon in the header to flush the active session and refresh stats.
-
-### ⌨️ Shortcuts & Modal Controls
-| Action | Shortcut / Interaction |
-| :--- | :--- |
-| Submit **Block Website** modal | <kbd>Enter</kbd> |
-| Close open modal (Add or Delete confirmation) | <kbd>Esc</kbd> or click outside the modal backdrop |
 
 ---
 

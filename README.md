@@ -46,11 +46,11 @@ Managing distractions online shouldn't require accounts, cloud sync, or bloated 
 <a id="features"></a>
 ## 🚀 Features
 
-- 🚫 **Website Blocking & Optional Redirects:** Block any domain on `main_frame` navigation via Chrome's `declarativeNetRequest` engine, or redirect it to a custom URL instead.
-- ⚡ **Quick-Access Popup (`popup/popup.html`):** View total blocked sites, today's top 3 most-visited domains, recent blocked rules (rendered as Shadow DOM `<blocked-card>` Web Components), and one-click shortcuts to add a site or open full pages.
-- 🎛️ **Full Dashboard (`pages/dashboard.html`):** Add rules via a modal dialog, search blocked and redirected domains with debounced fuzzy matching, edit rules inline (the **Save** button enables automatically on change), and delete rules safely through a confirmation modal.
-- 📊 **Website Activity Analytics (`pages/activity.html`):** Inspect today's top 3 sites plus **"Other sites"** in a CSS `conic-gradient` donut chart with a legend, browse a ranked usage list with relative duration bars, filter by **Today / Last 7 Days / All Time**, and manually flush/reload active stats.
-- 🔒 **Privacy-First & Zero Dependencies:** Runs on plain HTML, CSS, and ES Modules with no bundler, no backend, no accounts, and no telemetry. All data stays in `chrome.storage.local` and `chrome.storage.session`.
+- 🚫 **Website Blocking & Optional Redirects:** Block any domain or redirect it to a desired URL.
+- ⚡ **Quick-Access Popup (`popup/popup.html`):** View total blocked sites, today's top 3 most-visited domains, and recent blocked rules.
+- 🎛️ **Full Dashboard (`pages/dashboard.html`):** Allow user to add, edit, delete blocked and redirected domains. 
+- 📊 **Website Activity Analytics (`pages/activity.html`):** Inspect today's top 3 most visited sites and remaining others with filter by **Today / Last 7 Days / All Time**.
+- 🔒 **Privacy-First & Zero Dependencies:** Runs on pure HTML, CSS, and ES Modules JS without implementing bundler, backend, and accounts.
 
 ---
 

@@ -2,6 +2,7 @@ import { getTodayKey, extractDomain } from "./utils.js";
 
 const IDLE_SECONDS = 60;
 const ALARM_NAME = "flush-usage";
+const RETENTION_DAYS = 30;
 
 async function syncActiveTab() {
   await flushSession();
@@ -57,6 +58,33 @@ async function runSafely(label, fn) {
   }
 }
 
+function getCutOffDateKey(daysAgo) {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+async function rollupAndPruneUsage(days = RETENTION_DAYS) {
+  const { usageByDate = {} } = await chrome.storage.local.get("usageByDate");
+  const cutOffKey = getCutOffDateKey(days);
+  let changed = false;
+
+  for (const dateKey of Object.keys(usageByDate)) {
+    if (dateKey < cutOffKey) {
+      // Delete the old daily entry
+      delete usageByDate[dateKey]
+      changed = true;
+    }
+  }
+
+  if (changed) {
+    await chrome.storage.local.set({ usageByDate });
+  }
+}
+
 // Runs when the user switch to another tab
 chrome.tabs.onActivated.addListener(() => {
   runSafely("tabs.onActivated", syncActiveTab);
@@ -92,6 +120,7 @@ function initTracker() {
   runSafely("initTracker", async () => {
     chrome.idle.setDetectionInterval(IDLE_SECONDS);
     await chrome.alarms.create(ALARM_NAME, { periodInMinutes: 1 });
+    await rollupAndPruneUsage();
     await syncActiveTab();
   });
 }

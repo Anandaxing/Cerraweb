@@ -1,12 +1,34 @@
 /* Shared styles for all pages. Load this file before page styles. */
 
 :root {
+  color-scheme: light;
   --bg-card: #ffffff;
   --bg-btn-blue: #2750d1;
   --bg-btn-blue-hover: #2565d4;
-  --text-primary: #333;
+  --text-primary: #333333;
+  --text-heading: #000000;
   --text-muted: #7a7a7a;
   --text-link: #0056d2;
+  --bg-icon-placeholder: #dcdcdc;
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.03);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-card: #1e293b;
+  --bg-btn-blue: #2563eb;
+  --bg-btn-blue-hover: #3b82f6;
+  --text-primary: #f1f5f9;
+  --text-heading: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-link: #60a5fa;
+  --bg-icon-placeholder: #2d3a4f;
+  --shadow-card: 0 4px 16px rgba(2, 6, 23, 0.35);
+}
+
+:root[data-theme="dark"] #themeToggleBtn img,
+:root[data-theme="dark"] .theme-button img {
+  filter: brightness(0) invert(0.92);
 }
 
 * {
@@ -51,7 +73,7 @@
 }
 
 .placeholder-icon {
-  background-color: #dcdcdc;
+  background-color: var(--bg-icon-placeholder);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,7 +82,7 @@
 .site-name {
   font-size: 19px;
   font-weight: 600;
-  color: #000000;
+  color: var(--text-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

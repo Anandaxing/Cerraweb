@@ -5,7 +5,12 @@ const listEl = document.getElementById("domain-list");
 const ringEl = document.getElementById("ring");
 const ringTotalEl = document.getElementById("ring-total");
 const legendEl = document.getElementById("legend");
-const RING_COLORS = ["#2750d1", "#6f95ea", "#b9cdf5", "#e6edfb"];
+const RING_COLORS = [
+  "var(--ring-1)",
+  "var(--ring-2)",
+  "var(--ring-3)",
+  "var(--ring-4)",
+];
 const OTHER_LABEL = "Other sites";
 let cachedUsageByDate = {};
 let currentRange = "today";
@@ -24,7 +29,7 @@ function renderOverview() {
   legendEl.innerHTML = "";
 
   if (totalMs === 0) {
-    ringEl.style.background = "#e6edfb";
+    ringEl.style.background = "var(--ring-empty)";
     const li = document.createElement("li");
     li.textContent = "No browsing activity recorded today";
     legendEl.appendChild(li);

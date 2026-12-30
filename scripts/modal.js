@@ -34,8 +34,9 @@ confirmDeleteBtn.addEventListener("click", async () => {
 
   const result = await removeURL(parseInt(row.getAttribute("data-key")));
   if (result) {
+    reloadCount(-1);
     row.remove();
-    if (!getCurrentCount()) loadURL();
+    if (getCurrentCount() === 0) loadURL();
     return;
   }
   console.error("Error: error occured at deleting the URL");
@@ -77,7 +78,6 @@ document.body.addEventListener('click', async function (e) {
 
     if (result) {
       saveButton.disabled = true;
-      reloadCount();
       return;
     }
     console.error("Error: error occured at saving URL");
@@ -86,7 +86,6 @@ document.body.addEventListener('click', async function (e) {
 
   if (deleteButton) {
     openConfirm(deleteButton.closest(".list-tag"));
-    reloadCount(-1);
     return;
   }
 });
@@ -122,14 +121,16 @@ async function handleBlockSubmit() {
   }
 
   const newRuleId = await saveURL(blocked, redirect);
+
+  if (getCurrentCount() === 0) mainListContainer.innerHTML = "";
+  
   if (newRuleId) {
-    // const rules = await chrome.declarativeNetRequest.getDynamicRules();
-    // const rule = rules.find(rule => rule.id === newRuleId);
-    // const listHTML = createListComponent(rule);
-    // mainListContainer.prepend(listHTML);
+    const rules = await chrome.declarativeNetRequest.getDynamicRules();
+    const rule = rules.find(rule => rule.id === newRuleId);
+    const listHTML = createListComponent(rule);
+    mainListContainer.prepend(listHTML);
     reloadCount();
     closeModal();
-    loadURL();
   } else {
     console.error("Error: could not save URL");
   }

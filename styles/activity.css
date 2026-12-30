@@ -1,3 +1,23 @@
+:root {
+  --ring-1: #2750d1;
+  --ring-2: #6f95ea;
+  --ring-3: #b9cdf5;
+  --ring-4: #e6edfb;
+  --ring-empty: #e6edfb;
+  --bg-site-icon: #e5e7eb;
+  --bg-link-hover: rgba(0, 86, 210, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --ring-1: #3b82f6;
+  --ring-2: #60a5fa;
+  --ring-3: #93c5fd;
+  --ring-4: #334155;
+  --ring-empty: #273449;
+  --bg-site-icon: #2d3a4f;
+  --bg-link-hover: rgba(96, 165, 250, 0.12);
+}
+
 .topbar div {
   display: flex;
   flex-direction: row;
@@ -30,7 +50,7 @@
 }
 
 .back-link.poppins-regular:hover {
-  background-color: rgba(0, 86, 210, 0.06);
+  background-color: var(--bg-link-hover);
   text-decoration: none;
 }
 
@@ -70,7 +90,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  background: #e6edfb;
+  background: var(--ring-empty);
 }
 
 .ring::before {
@@ -127,19 +147,19 @@
 }
 
 .dot-1 {
-  background: #2750d1;
+  background: var(--ring-1);
 }
 
 .dot-2 {
-  background: #6f95ea;
+  background: var(--ring-2);
 }
 
 .dot-3 {
-  background: #b9cdf5;
+  background: var(--ring-3);
 }
 
 .dot-4 {
-  background: #e6edfb;
+  background: var(--ring-4);
 }
 
 .legend-value {
@@ -236,7 +256,7 @@
   width: 32px;
   height: 32px;
   object-fit: contain;
-  background-color: #e5e7eb; /* Soft gray so white icons stay visible */
+  background-color: var(--bg-site-icon); /* Soft backdrop so icons stay visible */
   box-sizing: border-box;
   border-radius: 12px;
   padding: 4px;

@@ -1,9 +1,11 @@
 :root {
   --bg-page: #f3f7fb;
   --bg-footer: #efefef;
+  --bg-card-hover: #e4e4e4;
+  --bg-icon-btn-hover: rgba(0, 0, 0, 0.06);
   --bg-btn: #c2e5ff;
   --bg-btn-hover: #abd9ff;
-  --bg-input: #f6f9fc;
+  --bg-input: #f3f7fb;
   --border-input: #dce4ee;
   --text-btn: #0b4a8b;
   --danger-bg: #fee2e2;
@@ -12,6 +14,28 @@
   --radius-card: 28px;
   --btn-blue-text: #fff;
   --crimson: #DC143C;
+  --bg-modal-overlay: rgba(15, 23, 42, 0.25);
+  --shadow-modal: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --shadow-search-focus: 0 4px 16px rgba(0, 86, 210, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-footer: #1e293b;
+  --bg-card-hover: #273549;
+  --bg-icon-btn-hover: rgba(255, 255, 255, 0.08);
+  --bg-btn: #1e3a5f;
+  --bg-btn-hover: #254875;
+  --bg-input: #152033;
+  --border-input: #334155;
+  --text-btn: #93c5fd;
+  --danger-bg: rgba(239, 68, 68, 0.16);
+  --danger-text: #fca5a5;
+  --divider: #293548;
+  --crimson: #dc2626;
+  --bg-modal-overlay: rgba(2, 6, 23, 0.65);
+  --shadow-modal: 0 20px 48px rgba(2, 6, 23, 0.55);
+  --shadow-search-focus: 0 4px 18px rgba(37, 99, 235, 0.22);
 }
 
 body {
@@ -75,13 +99,13 @@ body {
 }
 
 .icon-btn:hover {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--bg-icon-btn-hover);
 }
 
 /* Card Container */
 .card {
   border-radius: var(--radius-card);
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--shadow-card);
 }
 
 /* Top 2-Column Grid */
@@ -169,7 +193,7 @@ body {
 }
 
 .activity-footer:hover {
-  background-color: #e4e4e4;
+  background-color: var(--bg-card-hover);
 }
 
 /* Bottom Editable Block List */
@@ -219,7 +243,7 @@ body {
   padding: 16px 14px;
   border: 2px solid var(--border-input);
   border-radius: 8px;
-  background-color: var(--bg-page);
+  background-color: var(--bg-input);
   font-family: inherit;
   font-size: 14px;
   color: var(--text-link);
@@ -302,7 +326,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.25);
+  background-color: var(--bg-modal-overlay);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -320,7 +344,7 @@ body {
   width: 100%;
   max-width: 440px;
   padding: 28px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  box-shadow: var(--shadow-modal);
   background: var(--bg-card);
 }
 
@@ -360,7 +384,7 @@ body {
 
 .modal-delete-btn {
   background: var(--crimson);
-  color: var(--bg-card);
+  color: var(--btn-blue-text);
 }
 
 .modal-delete-btn:hover,
@@ -393,7 +417,7 @@ body {
 
 .search-container:focus-within {
   border-color: var(--text-link);
-  box-shadow: 0 4px 16px rgba(0, 86, 210, 0.08);
+  box-shadow: var(--shadow-search-focus);
 }
 
 .search-icon {

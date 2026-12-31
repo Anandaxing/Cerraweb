@@ -49,22 +49,17 @@ Managing distractions online shouldn't require accounts, cloud sync, or bloated 
 - 🚫 **Website Blocking & Optional Redirects:** Block any domain or redirect it to a desired URL.
 - ⚡ **Quick-Access Popup (`popup/popup.html`):** View total blocked sites, today's top 3 most-visited domains, and recent blocked rules.
 - 🎛️ **Full Dashboard (`pages/dashboard.html`):** Allow user to add, edit, delete blocked and redirected domains. 
-- 📊 **Website Activity Analytics (`pages/activity.html`):** Inspect today's top 3 most visited sites and remaining others with filter by **Today / Last 7 Days / All Time**.
+- 📊 **Website Activity Analytics (`pages/activity.html`):** Inspect today's top 3 most visited sites and remaining others with filter by **Today / Last 7 Days / Last 30 Days**.
+- 🌓 **Light & Dark Mode:** Switch between light and dark themes across the popup, dashboard, and activity pages, defaulting to your system theme and syncing across tabs.
 - 🔒 **Privacy-First & Zero Dependencies:** Runs on pure HTML, CSS, and ES Modules JS without implementing bundler, backend, and accounts.
 
 ---
 
-## 🗺️ Version & Roadmap
+## 🏷️ Version
 
 - **Current version:** <img src="https://img.shields.io/badge/0.0.1-2750d1?style=flat-square" alt="0.0.1" />
 - **Manifest version:** <img src="https://img.shields.io/badge/MV3-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="MV3" />
-- **Status:** <img src="https://img.shields.io/badge/Early%20Development-f59e0b?style=flat-square" alt="Early Development" /> — core blocking, redirects, fuzzy search, and local activity tracking are working.
-
-### 📌 Planned
-- [ ] 🌙 Dark mode theme switching (toggle buttons and `assets/moon.svg` / `assets/sun.svg` icons are already scaffolded)
-- [ ] 🧹 Remove unused `browsingData` permission and update placeholder `description` in `manifest.json`
-- [ ] ✅ Add UI validation feedback for invalid or overly long URLs
-- [ ] 📦 Add screenshots / demo GIF and package for the Chrome Web Store
+- **Status:** <img src="https://img.shields.io/badge/Early%20Development-f59e0b?style=flat-square" alt="Early Development" /> — core blocking, redirects, fuzzy search, dark mode, and local activity tracking are working.
 
 ---
 
@@ -124,6 +119,7 @@ Time tracking runs in an event-driven Manifest V3 service worker with synchronou
 - **Active session:** Stores `{ domain, startTime }` in `chrome.storage.session` when an active tab loads an `http:` or `https:` URL.
 - **Idle & focus pause:** Uses `chrome.idle` (`IDLE_SECONDS = 60`) and `chrome.windows.onFocusChanged` to stop counting when you go AFK, lock your screen, or switch away from Chrome.
 - **Flushing to disk:** A 1-minute alarm (`chrome.alarms`, `ALARM_NAME = "flush-usage"`), tab switches, URL changes, and `FLUSH_USAGE` messages from `activity.html` flush elapsed time into `usageByDate[YYYY-MM-DD][domain]` in `chrome.storage.local`.
+- **30-day retention:** `rollupAndPruneUsage()` (`RETENTION_DAYS = 30`) prunes daily entries older than 30 days from `usageByDate` on install and startup to keep local storage bounded.
 - **Safe async execution:** Async listener work runs through `runSafely()`, and `onMessage` catches rejections so failures log cleanly instead of causing unhandled promise rejections or hanging message channels.
 
 ### 🔍 3. Fuzzy Rule Search (`scripts/dashboard.js`)
@@ -134,6 +130,10 @@ Time tracking runs in an event-driven Manifest V3 service worker with synchronou
 ### 🎨 4. Shared UI & Styling (`styles/globals.css`)
 - `styles/globals.css` centralizes shared design layouts, activity list layout, and empty-state styling across the Popup, Dashboard, and Activity pages.
 - Popup card styles live in `components/blockedlist.html` and `components/recommendation.html` and assembled together using shadow DOM separated component.
+
+### 🌓 5. Theme Management (`scripts/theme.js`)
+- Runs synchronously in `<head>` before first paint to apply the cached theme (`localStorage` key `cerraweb-theme`, falling back to `prefers-color-scheme`) via `data-theme="dark" | "light"` on `<html>`, preventing a flash of unstyled content.
+- Persists user toggles and keeps all open extension views (Popup, Dashboard, and Activity) in sync via `chrome.storage.local`, `chrome.storage.onChanged`, and `storage` events.
 
 ---
 
@@ -182,7 +182,7 @@ Click the Cerraweb icon in your toolbar to:
 ### 📊 View Website Activity
 1. Open the Activity page from the popup or Dashboard.
 2. Review today's **Overall activity** ring chart.
-3. Filter the **Website usage ranking** by **Today**, **Last 7 Days**, or **All Time**.
+3. Filter the **Website usage ranking** by **Today**, **Last 7 Days**, or **Last 30 Days**.
 4. Click the reload icon in the header to flush the active session and refresh stats.
 
 ---
@@ -196,7 +196,7 @@ Click the Cerraweb icon in your toolbar to:
 | Permission | Purpose |
 | :--- | :--- |
 | 🛡️ `declarativeNetRequest` | Create, update, list, and remove dynamic blocking and redirect rules. |
-| 💾 `storage` | Store daily usage totals (`storage.local`) and active tracking state (`storage.session`). |
+| 💾 `storage` | Store daily usage totals and theme preference (`storage.local`), plus active tracking state (`storage.session`). |
 | 🗂️ `tabs` | Track active tab switches/navigations and open extension pages in new tabs. |
 | 💤 `idle` | Pause time tracking after 60 seconds of inactivity or screen lock. |
 | ⏰ `alarms` | Flush ongoing single-tab sessions every minute. |
@@ -231,6 +231,7 @@ Click the Cerraweb icon in your toolbar to:
 │   ├── 📜 counter.js           # Side-effect-free blocked count state helper
 │   ├── 📜 dashboard.js         # Dashboard rendering, search & rule loading
 │   ├── 📜 modal.js             # Add/delete modals & row actions
+│   ├── 📜 theme.js             # Light/dark theme manager & cross-tab sync
 │   ├── 📜 updatelist.js        # declarativeNetRequest CRUD wrapper
 │   └── 📜 utils.js             # Shared domain parsing, formatting & aggregation
 └── 📁 styles/                  # Stylesheets

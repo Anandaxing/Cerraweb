@@ -31,15 +31,15 @@
 
 Managing distractions online shouldn't require accounts, cloud sync, or bloated extensions that ship your browsing history to a remote server. **Cerraweb** lets you block distracting domains, optionally redirect them to a more productive page, and see where your time goes across sites and all data are locally stored inside Chrome using native Manifest V3 APIs.
 
-> [!TIP]
-> **Preview:** Add screenshots or a short demo GIF of the **Popup**, **Dashboard**, and **Website Activity** pages here (for example: `docs/preview-dashboard.png`).
+|Popup View|
+|---|
+|<img width="653" height="600" alt="Screenshot 2026-12-31 at 16 13 13" src="https://github.com/user-attachments/assets/487e95af-8bb9-417c-be25-b85d30306f9c" />|
 
-<!--
-  Replace the note above with your screenshots/GIF once captured:
-  ![Cerraweb Popup](docs/popup.png)
-  ![Cerraweb Dashboard](docs/dashboard.png)
-  ![Cerraweb Activity](docs/activity.png)
--->
+|Blocking Dashboard|Activity Dashboard|
+|---|---|
+<img width="870" height="769" alt="Screenshot 2026-12-31 at 16 09 49" src="https://github.com/user-attachments/assets/bdec4b33-191c-4e91-af13-32362ce1a65f" />|<img width="866" height="875" alt="Screenshot 2026-12-31 at 16 10 05" src="https://github.com/user-attachments/assets/cc300806-ff31-4092-8f6e-f9faaea4ea54" />|
+
+
 
 ---
 

@@ -11,16 +11,16 @@ export async function saveURL(blockedURL, redirectURL = "", id = null) {
   const ruleId =
     id ?? (rules.length > 0 ? Math.max(...rules.map((r) => r.id)) + 1 : 1);
   const trimmedRedirect = redirectURL.trim();
-  let action = { type: "block" };
+  let action = {
+    type: "redirect",
+    redirect: { extensionPath: "/pages/blocked.html" }
+  };
 
   if (trimmedRedirect) {
     const formattedUrl = /^https?:\/\//i.test(trimmedRedirect)
       ? trimmedRedirect
       : `https://${trimmedRedirect}`;
-    action = {
-      type: "redirect",
-      redirect: { url: formattedUrl },
-    };
+    action.redirect = { url: formattedUrl };
   }
 
   await chrome.declarativeNetRequest.updateDynamicRules({

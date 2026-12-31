@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.0.1-2750d1?style=for-the-badge" alt="Version 0.0.1" />
+  <img src="https://img.shields.io/badge/version-1.0.0-2750d1?style=for-the-badge" alt="Version 1.0.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/manifest-V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/status-Early%20Dev-f59e0b?style=for-the-badge" alt="Status: Early Development" />
@@ -57,7 +57,7 @@ Managing distractions online shouldn't require accounts, cloud sync, or bloated 
 
 ## 🏷️ Version
 
-- **Current version:** <img src="https://img.shields.io/badge/0.0.1-2750d1?style=flat-square" alt="0.0.1" />
+- **Current version:** <img src="https://img.shields.io/badge/1.0.0-2750d1?style=flat-square" alt="1.0.0" />
 - **Manifest version:** <img src="https://img.shields.io/badge/MV3-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="MV3" />
 - **Status:** <img src="https://img.shields.io/badge/Early%20Development-f59e0b?style=flat-square" alt="Early Development" /> — core blocking, redirects, fuzzy search, dark mode, and local activity tracking are working.
 

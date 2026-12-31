@@ -1,7 +1,7 @@
 {
   "name": "Cerraweb Extension",
   "description": "A lightweight Chrome extension for blocking distracting websites with features of redirecting and tracking daily browsing time and 100% stored locally in your browser.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icons": {
     "16": "assets/cerraweb-icon.png",
     "32": "assets/cerraweb-icon.png",
